@@ -57,7 +57,7 @@ export default function MahabharataLanding() {
       </Hero>
 
       {/* Invocation */}
-      <section className="section" style={{ textAlign: 'center', overflow: 'hidden' }}>
+      <section className="section" style={{ textAlign: 'center' }}>
         <Parallax speed={0.4} style={{ position: 'absolute', left: '-8vw', top: '10%' }}>
           <Ring size="min(30vw, 340px)" thickness={0.26} color="var(--orange)" />
         </Parallax>
@@ -107,7 +107,7 @@ export default function MahabharataLanding() {
       </section>
 
       {/* Featured reading */}
-      <section style={{ position: 'relative', overflow: 'hidden' }}>
+      <section style={{ position: 'relative' }}>
         <DotGrid cols={6} rows={4} gap={14} r={1.6} style={{ position: 'absolute', right: 'var(--edge)', top: 30, color: 'var(--ink)', opacity: 0.6 }} />
         <PlusMark size={22} style={{ position: 'absolute', left: '46vw', top: 60 }} />
         <WorkBlock

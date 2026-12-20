@@ -28,6 +28,7 @@ function Page({ children }) {
   useEffect(() => { firstRender.current = false }, [])
   return (
     <motion.main
+      style={{ overflowX: 'clip', position: 'relative' }}
       initial={{ opacity: 1 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -24 }}
       transition={{ duration: 0.4, ease }}
     >

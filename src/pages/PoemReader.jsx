@@ -54,7 +54,7 @@ export default function PoemReader() {
       />
 
       {/* Header */}
-      <header style={{ position: 'relative', overflow: 'hidden', textAlign: 'center', padding: 'clamp(140px, 18vw, 220px) 0 clamp(60px, 8vw, 100px)' }}>
+      <header style={{ position: 'relative', textAlign: 'center', padding: 'clamp(140px, 18vw, 220px) 0 clamp(60px, 8vw, 100px)' }}>
         <Ring size="min(30vw, 320px)" thickness={0.28} color="var(--lime)" style={{ position: 'absolute', left: '-9vw', top: '-8vh' }} />
         <Arc size="min(26vw, 280px)" thickness={0.3} sweep={180} rotate={-180} color="var(--violet)" style={{ position: 'absolute', right: '-7vw', bottom: '-4vh' }} />
         <Pixel sprite="cross" cell={10} color="var(--orange)" style={{ position: 'absolute', right: '12vw', top: '22%' }} />

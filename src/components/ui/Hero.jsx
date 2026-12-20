@@ -76,7 +76,7 @@ export default function Hero({ layout = 'home', kicker, headline, children, scro
 
   const shapes = LAYOUTS[layout] || LAYOUTS.home
   return (
-    <section ref={ref} style={{ position: 'relative', minHeight: '100svh', overflow: 'hidden', display: 'grid', placeItems: 'center' }}>
+    <section ref={ref} style={{ position: 'relative', minHeight: '100svh', display: 'grid', placeItems: 'center' }}>
       {/* Dot ribbons */}
       <div style={{ position: 'absolute', right: '-6vw', top: '-6vh', width: '72vw', height: '52vh' }}>
         <DotField width={0.36} amp={0.16} tilt={0.42} offset={0.5} freq={0.8} twist={1.1} start={0.05} end={1.08} />

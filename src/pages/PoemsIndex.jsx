@@ -47,7 +47,7 @@ export default function PoemsIndex() {
   return (
     <>
       {/* Header */}
-      <header style={{ position: 'relative', overflow: 'hidden', padding: 'clamp(130px, 16vw, 210px) 0 clamp(50px, 6vw, 80px)' }}>
+      <header style={{ position: 'relative', padding: 'clamp(130px, 16vw, 210px) 0 clamp(50px, 6vw, 80px)' }}>
         <Ring size="min(34vw, 380px)" thickness={0.26} color="var(--lime)" style={{ position: 'absolute', right: '-8vw', top: '-12vh' }} />
         <Arc size="min(20vw, 220px)" thickness={0.3} sweep={180} rotate={-90} color="var(--violet)" style={{ position: 'absolute', right: '18vw', bottom: '-6vh' }} />
         <Pixel sprite="bow" cell={10} color="var(--orange)" hop style={{ position: 'absolute', right: '8vw', bottom: '18%' }} />

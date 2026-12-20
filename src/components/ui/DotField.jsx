@@ -1,6 +1,95 @@
 import { useEffect, useRef } from 'react'
 import { prefersReducedMotion } from '../../lib/motion'
 
+
+const VERT = `
+attribute vec3 a_p; // u (0..1), v (-1..1), row index
+uniform vec2 u_res;
+uniform float u_phase, u_width, u_amp, u_freq, u_twist, u_tilt, u_offset, u_maxR, u_start, u_end, u_rows, u_dpr;
+varying float v_alpha;
+varying float v_size;
+const float TAU = 6.28318530718;
+const float PI = 3.14159265359;
+void main() {
+  float u = a_p.x; float v = a_p.y; float j = a_p.z;
+  float w = u_res.x; float h = u_res.y;
+  float tiltPx = u_tilt * min(h, w * 0.6);
+  float ampPx = u_amp * min(h, w * 0.6);
+  float halfW = u_width * min(h, w * 0.45);
+  float x0 = (u_start + (u_end - u_start) * u) * w;
+  float yc = h * u_offset + tiltPx * (u - 0.5) + sin(u * TAU * u_freq + u_phase) * ampPx;
+  float dy = tiltPx + cos(u * TAU * u_freq + u_phase) * ampPx * TAU * u_freq;
+  float dx = (u_end - u_start) * w;
+  float len = max(length(vec2(dx, dy)), 1.0);
+  vec2 n = vec2(-dy, dx) / len;
+  float a = u * PI * u_twist + u_phase * 0.7;
+  float spread = cos(a);
+  float facing = abs(sin(a + 0.6));
+  float taper = sin(PI * clamp(u, 0.0, 1.0));
+  vec2 pos = vec2(x0, yc) + n * (v * halfW * spread * taper);
+  float rowGap = (2.0 * halfW * abs(spread) * taper) / (u_rows - 1.0);
+  float skip = rowGap < 1.6 ? ceil(1.6 / max(rowGap, 0.05)) : 1.0;
+  float rCap = max(0.5, rowGap * skip * 0.42);
+  float r = u_maxR * (0.35 + 0.65 * facing) * (1.0 - abs(v) * 0.35) * (0.4 + 0.6 * taper);
+  float rr = min(r, rCap);
+  if (mod(j, skip) > 0.5 || rr < 0.35) rr = 0.0;
+  v_alpha = 0.25 + 0.75 * min(1.0, abs(spread) * 1.6) * (0.3 + 0.7 * taper);
+  v_size = rr * 2.0 * u_dpr + 1.0;
+  gl_PointSize = rr > 0.0 ? v_size : 0.0;
+  gl_Position = vec4(pos / u_res * 2.0 - 1.0, 0.0, 1.0) * vec4(1.0, -1.0, 1.0, 1.0);
+}`
+
+const FRAG = `
+precision mediump float;
+uniform vec3 u_color;
+varying float v_alpha;
+varying float v_size;
+void main() {
+  float d = length(gl_PointCoord - 0.5) * v_size;
+  float edge = 0.5 * v_size - 0.5;
+  float a = v_alpha * clamp(edge - d + 0.5, 0.0, 1.0);
+  if (a <= 0.0) discard;
+  gl_FragColor = vec4(u_color * a, a);
+}`
+
+function toRGB(value) {
+  const el = document.createElement('span')
+  el.style.color = value
+  el.style.display = 'none'
+  document.body.appendChild(el)
+  const m = getComputedStyle(el).color.match(/[\d.]+/g) || ['0', '0', '0']
+  el.remove()
+  return m.slice(0, 3).map((x) => Number(x) / 255)
+}
+
+function makeGL(canvas) {
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'low-power' })
+  if (!gl) return null
+  const sh = (type, src) => {
+    const o = gl.createShader(type)
+    gl.shaderSource(o, src)
+    gl.compileShader(o)
+    return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null
+  }
+  const vs = sh(gl.VERTEX_SHADER, VERT)
+  const fs = sh(gl.FRAGMENT_SHADER, FRAG)
+  if (!vs || !fs) return null
+  const prog = gl.createProgram()
+  gl.attachShader(prog, vs)
+  gl.attachShader(prog, fs)
+  gl.linkProgram(prog)
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null
+  gl.useProgram(prog)
+  gl.enable(gl.BLEND)
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+  const loc = {}
+  ;['u_res', 'u_phase', 'u_width', 'u_amp', 'u_freq', 'u_twist', 'u_tilt', 'u_offset', 'u_maxR', 'u_start', 'u_end', 'u_rows', 'u_dpr', 'u_color']
+    .forEach((k) => { loc[k] = gl.getUniformLocation(prog, k) })
+  const buf = gl.createBuffer()
+  const aP = gl.getAttribLocation(prog, 'a_p')
+  return { gl, loc, buf, aP, count: 0, key: '' }
+}
+
 /**
  * A twisting 3D ribbon of halftone dots, drawn on a 2D canvas.
  *
@@ -32,7 +121,9 @@ export default function DotField({
   useEffect(() => {
     const canvas = ref.current
     if (!canvas) return undefined
-    const ctx = canvas.getContext('2d')
+    const glx = makeGL(canvas)
+    const ctx = glx ? null : canvas.getContext('2d')
+    let rgb = [0, 0, 0]
     const reduced = prefersReducedMotion()
     let w = 0, h = 0
     let raf = 0
@@ -41,6 +132,7 @@ export default function DotField({
 
     const readColor = () => {
       if (!color) fill = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#1b1b1b'
+      if (glx) rgb = toRGB(fill)
     }
     const resize = () => {
       const rect = canvas.getBoundingClientRect()
@@ -49,10 +141,58 @@ export default function DotField({
       h = rect.height
       canvas.width = Math.max(1, Math.round(w * dpr))
       canvas.height = Math.max(1, Math.round(h * dpr))
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      if (glx) {
+        glx.dpr = dpr
+        glx.gl.viewport(0, 0, canvas.width, canvas.height)
+      }
+    }
+
+    // GPU path: geometry is a fixed grid of (u, v, row); the shader bends it.
+    const drawGL = (t) => {
+      const { gl, loc } = glx
+      const small = w < 700
+      const nc = small ? Math.round(cols * 0.6) : cols
+      const nr = small ? Math.max(8, Math.round(rows * 0.75)) : rows
+      const key = `${nc}x${nr}`
+      if (glx.key !== key) {
+        const data = new Float32Array(nc * nr * 3)
+        let k = 0
+        for (let i = 0; i < nc; i++) {
+          for (let j = 0; j < nr; j++) {
+            data[k++] = i / (nc - 1)
+            data[k++] = (j / (nr - 1)) * 2 - 1
+            data[k++] = j
+          }
+        }
+        gl.bindBuffer(gl.ARRAY_BUFFER, glx.buf)
+        gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW)
+        gl.enableVertexAttribArray(glx.aP)
+        gl.vertexAttribPointer(glx.aP, 3, gl.FLOAT, false, 0, 0)
+        glx.count = nc * nr
+        glx.key = key
+      }
+      gl.clearColor(0, 0, 0, 0)
+      gl.clear(gl.COLOR_BUFFER_BIT)
+      gl.uniform2f(loc.u_res, w, h)
+      gl.uniform1f(loc.u_phase, t * speed + window.scrollY * scrollFactor)
+      gl.uniform1f(loc.u_width, width)
+      gl.uniform1f(loc.u_amp, amp)
+      gl.uniform1f(loc.u_freq, freq)
+      gl.uniform1f(loc.u_twist, twist)
+      gl.uniform1f(loc.u_tilt, tilt)
+      gl.uniform1f(loc.u_offset, offset)
+      gl.uniform1f(loc.u_maxR, maxR)
+      gl.uniform1f(loc.u_start, start)
+      gl.uniform1f(loc.u_end, end)
+      gl.uniform1f(loc.u_rows, nr)
+      gl.uniform1f(loc.u_dpr, glx.dpr || 1)
+      gl.uniform3f(loc.u_color, rgb[0], rgb[1], rgb[2])
+      gl.drawArrays(gl.POINTS, 0, glx.count)
     }
 
     const draw = (t) => {
+      if (glx) { drawGL(t); return }
       ctx.globalAlpha = 1
       ctx.clearRect(0, 0, w, h)
       ctx.fillStyle = fill
@@ -87,6 +227,7 @@ export default function DotField({
         const skip = rowGap < 1.6 ? Math.ceil(1.6 / Math.max(rowGap, 0.05)) : 1
         const rCap = Math.max(0.5, rowGap * skip * 0.42)
         ctx.globalAlpha = 0.25 + 0.75 * Math.min(1, Math.abs(spread) * 1.6) * (0.3 + 0.7 * taper)
+        ctx.beginPath()
         for (let j = 0; j < nr; j += skip) {
           const v = (j / (nr - 1)) * 2 - 1
           const off = v * halfW * spread * taper
@@ -97,10 +238,10 @@ export default function DotField({
           const r = maxR * (0.35 + 0.65 * facing) * edge * (0.4 + 0.6 * taper)
           const rr = Math.min(r, rCap)
           if (rr < 0.35) continue
-          ctx.beginPath()
+          ctx.moveTo(x + rr, y)
           ctx.arc(x, y, rr, 0, tau)
-          ctx.fill()
         }
+        ctx.fill()
       }
     }
 
@@ -126,6 +267,7 @@ export default function DotField({
       ro.disconnect()
       io.disconnect()
       mo.disconnect()
+      glx?.gl.getExtension('WEBGL_lose_context')?.loseContext()
     }
   }, [cols, rows, width, amp, freq, twist, tilt, offset, maxR, speed, scrollFactor, start, end, color])
 

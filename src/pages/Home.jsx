@@ -5,7 +5,7 @@ import { TypeHeadline } from '../components/ui/Bits'
 import { Reveal, RevealText, Parallax } from '../components/ui/Reveal'
 import WorkBlock from '../components/ui/WorkBlock'
 import ArtPanel from '../components/ui/ArtPanel'
-import { Ring, Arc, Pixel, Crosshair, DottedCircle, PlusMark } from '../components/ui/Shapes'
+import { Arc, Pixel, Crosshair, DottedCircle, PlusMark } from '../components/ui/Shapes'
 import DotField from '../components/ui/DotField'
 import Footer from '../components/chrome/Footer'
 import { useLenis, scrollToTarget } from '../hooks/useSmoothScroll'
@@ -35,20 +35,11 @@ export default function Home() {
       </Hero>
 
       {/* About */}
-      <section className="section" style={{ textAlign: 'center', overflow: 'hidden' }}>
-        <Parallax speed={0.5} style={{ position: 'absolute', right: '-4vw', top: '6%' }}>
-          <Ring size="min(26vw, 300px)" thickness={0.32} color="var(--violet)" dotted />
-        </Parallax>
-        <Parallax speed={0.3} style={{ position: 'absolute', left: '-6vw', top: 0 }}>
-          <Arc size="min(22vw, 260px)" thickness={0.3} sweep={120} rotate={20} color="var(--orange)" />
-        </Parallax>
-        <Crosshair size={64} style={{ position: 'absolute', right: '17vw', top: '52%', opacity: 0.8 }} />
-        <Pixel sprite="steps" cell={13} color="var(--lime)" hop style={{ position: 'absolute', right: '4vw', bottom: '8%' }} />
-        <div style={{ position: 'absolute', left: 0, right: 0, bottom: '-16%', height: '62%' }}>
-          <DotField amp={0.16} twist={0.75} tilt={-0.08} offset={0.55} freq={1.3} />
-        </div>
+      <section className="section" style={{ textAlign: 'center', paddingBottom: 'clamp(40px, 6vw, 80px)' }}>
+        <Crosshair size={56} className="hidden md:block" style={{ position: 'absolute', left: '10vw', top: 'clamp(60px, 9vw, 130px)', opacity: 0.8 }} />
+        <Pixel sprite="steps" cell={13} color="var(--lime)" hop scatter className="hidden md:block" style={{ position: 'absolute', right: '6vw', top: 'clamp(110px, 14vw, 200px)' }} />
 
-        <div className="wrap" style={{ position: 'relative', maxWidth: 1000 }}>
+        <div className="wrap" style={{ position: 'relative', zIndex: 2, maxWidth: 1000 }}>
           <Reveal><div className="mono">About the sanctum</div></Reveal>
           <RevealText
             className="statement"
@@ -56,10 +47,14 @@ export default function Home() {
             text={'A sanctum for long poems. Ancient epics, retold in ottava rima, one eight-line stanza at a time.'}
           />
         </div>
+
+        <div aria-hidden="true" style={{ position: 'relative', marginTop: 'clamp(24px, 4vw, 56px)', height: 'clamp(200px, 28vw, 380px)' }}>
+          <DotField amp={0.14} twist={0.8} tilt={-0.08} offset={0.5} freq={1.2} />
+        </div>
       </section>
 
       {/* Library */}
-      <section id="library" style={{ position: 'relative', overflow: 'hidden' }}>
+      <section id="library" style={{ position: 'relative', paddingTop: 'clamp(40px, 6vw, 96px)' }}>
         <div className="wrap" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end', gap: 24, flexWrap: 'wrap' }}>
           <Reveal>
             <div className="mono muted">The library</div>
@@ -121,7 +116,7 @@ export default function Home() {
       </section>
 
       {/* Vow */}
-      <section className="section" style={{ textAlign: 'center', overflow: 'hidden' }}>
+      <section className="section" style={{ textAlign: 'center' }}>
         <Pixel sprite="cross" cell={12} color="var(--ink)" style={{ position: 'absolute', left: '6vw', top: '6%' }} />
         <DottedCircle size="min(28vw, 300px)" count={46} style={{ position: 'absolute', left: '-6vw', top: '30%', color: 'var(--ink)' }} />
         <Parallax speed={0.4} style={{ position: 'absolute', right: '-10vw', top: '14%' }}>
