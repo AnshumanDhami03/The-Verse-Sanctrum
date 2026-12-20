@@ -12,6 +12,7 @@ import TopBar from './components/chrome/TopBar'
 import MenuOverlay from './components/chrome/MenuOverlay'
 import CornerLinks from './components/chrome/CornerLinks'
 import Opener from './components/chrome/Opener'
+import CursorLabel from './components/chrome/CursorLabel'
 
 import { SmoothScrollProvider, useLenis, scrollToTarget } from './hooks/useSmoothScroll'
 import { useTheme } from './hooks/useTheme'
@@ -92,6 +93,7 @@ function Shell() {
   return (
     <>
       {opening && <Opener onDone={finishOpening} />}
+      <CursorLabel />
       <TopBar
         menuOpen={menuOpen} onMenu={() => setMenuOpen((o) => !o)}
         theme={theme} onTheme={toggleTheme} autoHide={isReader}

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 const KEY = 'vs-theme'
 
 const readTheme = () =>
-  (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme')) || 'light'
+  (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme')) || 'dark'
 
 export function useTheme() {
   const [theme, setTheme] = useState(readTheme)

@@ -1,12 +1,14 @@
 import { useRef } from 'react'
 import { gsap, useGSAP, prefersReducedMotion } from '../../lib/motion'
-import { Ring, Arc, Pixel, Crosshair, PlusMark, DotGrid, DottedCircle } from './Shapes'
+import { Ring, Arc, Pixel, Crosshair, PlusMark, DotGrid, DottedCircle, LineCircle } from './Shapes'
 import DotField from './DotField'
 
 /* Shape layouts. Each item: [component, props, position style, depth]. */
 const LAYOUTS = {
   home: [
-    [Pixel, { sprite: 'cross', cell: 'clamp' }, { left: '5vw', top: '12vh' }, 0.6],
+    [LineCircle, { size: 'max(80vw, 900px)' }, { left: 'max(-62vw, -700px)', top: '-60vh' }, 0.15],
+    [Pixel, { sprite: 'cross', cell: 'clamp', scatter: true }, { left: '5vw', top: '12vh' }, 0.6],
+    [Pixel, { sprite: 'steps', cell: 7, color: 'var(--ink)', scatter: true }, { left: '16vw', bottom: '34vh' }, 0.9],
     [Ring, { size: 'min(46vw, 520px)', thickness: 0.27, color: 'var(--lime)' }, { right: '-9vw', top: '-24vh' }, 0.25],
     [Arc, { size: 'min(36vw, 400px)', thickness: 0.27, sweep: 200, rotate: -95, color: 'var(--orange)' }, { left: '-13vw', bottom: '-20vh' }, 0.35],
     [Ring, { size: 'min(28vw, 320px)', thickness: 0.3, color: 'var(--violet)', dotted: true }, { right: '-3vw', bottom: '-16vh' }, 0.45],
@@ -14,14 +16,14 @@ const LAYOUTS = {
     [PlusMark, { size: 22 }, { left: '41vw', top: '24vh' }, 1.2],
     [PlusMark, { size: 20 }, { right: '30vw', bottom: '14vh' }, 1.1],
     [DotGrid, { cols: 3, rows: 4, gap: 14, r: 1.7 }, { left: '4vw', top: '42vh' }, 0.8],
-    [Pixel, { sprite: 'steps', cell: 7, color: 'var(--ink)' }, { left: '7vw', bottom: '24vh' }, 0.9],
     [DottedCircle, { size: 'min(22vw, 240px)', count: 54 }, { right: '9vw', bottom: '14vh' }, 0.7],
   ],
   epic: [
-    [Pixel, { sprite: 'chakra', cell: 'clamp', color: 'var(--violet)' }, { right: '8vw', top: '14vh' }, 0.6],
+    [LineCircle, { size: 'max(80vw, 900px)' }, { right: 'max(-60vw, -680px)', top: '-55vh' }, 0.15],
+    [Pixel, { sprite: 'chakra', cell: 'clamp', color: 'var(--violet)', scatter: true }, { right: '8vw', top: '14vh' }, 0.6],
     [Ring, { size: 'min(40vw, 460px)', thickness: 0.3, color: 'var(--violet)', dotted: true }, { left: '-12vw', top: '-18vh' }, 0.3],
     [Arc, { size: 'min(44vw, 500px)', thickness: 0.24, sweep: 170, rotate: 180, color: 'var(--lime)' }, { right: '-12vw', bottom: '-26vh' }, 0.25],
-    [Pixel, { sprite: 'steps', cell: 10, color: 'var(--orange)' }, { left: '9vw', bottom: '18vh' }, 0.8],
+    [Pixel, { sprite: 'steps', cell: 10, color: 'var(--orange)', scatter: true }, { left: '9vw', bottom: '18vh' }, 0.8],
     [Crosshair, { size: 30 }, { right: '30vw', top: '16vh' }, 1],
     [PlusMark, { size: 22 }, { left: '30vw', bottom: '20vh' }, 1.2],
     [DotGrid, { cols: 5, rows: 3, gap: 14, r: 1.7 }, { right: '6vw', top: '48vh' }, 0.8],
@@ -75,12 +77,15 @@ export default function Hero({ layout = 'home', kicker, headline, children, scro
   const shapes = LAYOUTS[layout] || LAYOUTS.home
   return (
     <section ref={ref} style={{ position: 'relative', minHeight: '100svh', overflow: 'hidden', display: 'grid', placeItems: 'center' }}>
-      {/* Dot fields */}
-      <div style={{ position: 'absolute', right: '-4vw', top: '2vh', width: '62vw', height: '36vh', opacity: 0.95 }}>
-        <DotField amp={0.18} band={0.34} tilt={0.35} offset={0.5} freq={0.9} />
+      {/* Dot ribbons */}
+      <div style={{ position: 'absolute', right: '-6vw', top: '-6vh', width: '72vw', height: '52vh' }}>
+        <DotField width={0.36} amp={0.16} tilt={0.42} offset={0.5} freq={0.8} twist={1.1} start={0.05} end={1.08} />
       </div>
-      <div style={{ position: 'absolute', left: '-6vw', bottom: '-4vh', width: '68vw', height: '42vh' }}>
-        <DotField amp={0.2} band={0.3} tilt={-0.3} offset={0.55} freq={1.1} speed={0.2} />
+      <div style={{ position: 'absolute', left: '-8vw', bottom: '-12vh', width: '84vw', height: '60vh' }}>
+        <DotField width={0.34} amp={0.2} tilt={-0.38} offset={0.55} freq={0.9} twist={1.4} speed={0.18} start={-0.08} end={0.95} />
+      </div>
+      <div style={{ position: 'absolute', right: '-4vw', bottom: '-8vh', width: '34vw', height: '40vh' }}>
+        <DotField cols={80} rows={14} width={0.3} amp={0.18} tilt={0.9} offset={0.6} freq={0.6} twist={0.9} speed={0.26} start={0.1} end={1.1} />
       </div>
 
       {shapes.map(([C, props, pos, depth], i) => (

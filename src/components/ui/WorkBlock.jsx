@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom'
 import { RevealText, Reveal, Parallax } from './Reveal'
 import { MetaTable } from './Bits'
+import { PixelReveal, DotBall, Sparkles } from './Effects'
 
 /**
  * Two-column feature block: description, label, metadata and link on one
  * side; an art panel on the other. `flip` swaps the sides.
  */
-export default function WorkBlock({ description, title, category, tags, meta, to, cta, art, flip = false, dim = false }) {
+export default function WorkBlock({ description, title, category, tags, meta, to, cta, art, flip = false, dim = false, cursor = 'Explore', ball = 'var(--lime)', seed = 1 }) {
   const Title = to ? Link : 'span'
   return (
     <article className="wrap" style={{ position: 'relative', padding: 'clamp(56px, 9vw, 130px) var(--edge)' }}>
@@ -37,10 +38,14 @@ export default function WorkBlock({ description, title, category, tags, meta, to
             )}
           </Reveal>
         </div>
-        <Parallax speed={0.12} style={{ order: flip ? 1 : 2 }}>
-          <Reveal y={60}>
-            {to ? <Link to={to} tabIndex={-1} aria-hidden style={{ display: 'block' }}>{art}</Link> : art}
-          </Reveal>
+        <Parallax speed={0.12} style={{ order: flip ? 1 : 2, position: 'relative' }}>
+          <Sparkles count={22} seed={seed} style={{ inset: '-12% -8%' }} />
+          <DotBall size={86} color={ball} density={12} style={{ position: 'absolute', [flip ? 'right' : 'left']: -38, bottom: '8%', zIndex: 2 }} />
+          <PixelReveal>
+            {to
+              ? <Link to={to} tabIndex={-1} aria-hidden data-cursor={cursor} style={{ display: 'block' }}>{art}</Link>
+              : <div data-cursor={cursor}>{art}</div>}
+          </PixelReveal>
         </Parallax>
       </div>
     </article>

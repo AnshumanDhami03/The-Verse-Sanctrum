@@ -63,8 +63,8 @@ export default function MahabharataLanding() {
         </Parallax>
         <Pixel sprite="diya" cell={12} color="var(--violet)" hop style={{ position: 'absolute', right: '8vw', top: '12%' }} />
         <Crosshair size={46} style={{ position: 'absolute', right: '20vw', bottom: '18%' }} />
-        <div style={{ position: 'absolute', left: 0, right: 0, bottom: '-4%', height: '38%' }}>
-          <DotField amp={0.15} band={0.34} tilt={0.12} offset={0.55} freq={1} />
+        <div style={{ position: 'absolute', left: 0, right: 0, bottom: '-14%', height: '58%' }}>
+          <DotField amp={0.15} twist={0.75} tilt={0.12} offset={0.55} freq={1} />
         </div>
         <div className="wrap" style={{ position: 'relative', maxWidth: 1000 }}>
           <Reveal><div className="mono">I · Invocation</div></Reveal>
@@ -94,7 +94,7 @@ export default function MahabharataLanding() {
         <ol className="wrap" style={{ listStyle: 'none' }}>
           {PARTS.map((p, i) => (
             <Reveal as="li" key={p.num} y={24}>
-              <Link to={`/mahabharata/poems?part=${p.num}`} className="part-row" style={{ '--fill': FILLS[i % FILLS.length][0], '--on': FILLS[i % FILLS.length][1] }}>
+              <Link to={`/mahabharata/poems?part=${p.num}`} className="part-row" data-cursor={`Part ${p.num}`} style={{ '--fill': FILLS[i % FILLS.length][0], '--on': FILLS[i % FILLS.length][1] }}>
                 <span className="mono part-row__num">Part {p.num}</span>
                 <span className="part-row__title">{p.title}</span>
                 <span className="part-row__desc">{p.desc}</span>
@@ -123,6 +123,9 @@ export default function MahabharataLanding() {
           ]}
           to="/mahabharata/poem/1"
           cta="Read Canto I"
+          cursor="Read Canto I"
+          ball="var(--violet)"
+          seed={4}
           art={<ArtPanel variant="canto" stanza={firstStanza} />}
         />
       </section>

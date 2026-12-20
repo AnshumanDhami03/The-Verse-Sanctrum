@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom'
 import { poems } from '../data/poems'
 import Hero from '../components/ui/Hero'
-import { SwapHeadline } from '../components/ui/Bits'
+import { TypeHeadline } from '../components/ui/Bits'
 import { Reveal, RevealText, Parallax } from '../components/ui/Reveal'
 import WorkBlock from '../components/ui/WorkBlock'
 import ArtPanel from '../components/ui/ArtPanel'
@@ -21,13 +22,10 @@ export default function Home() {
         layout="home"
         kicker={<>Epics in verse<br />& ottava rima</>}
         headline={
-          <SwapHeadline
+          <TypeHeadline
             className="h-hero"
             label="The Verse Sanctum"
-            lines={[
-              { node: <>Scroll to begin <span aria-hidden>↓</span></> },
-              { node: <>The Verse Sanctum</> },
-            ]}
+            lines={['Scroll to begin ↓', 'The Verse Sanctum', 'Epics, retold in verse.']}
           />
         }
       >
@@ -46,8 +44,8 @@ export default function Home() {
         </Parallax>
         <Crosshair size={64} style={{ position: 'absolute', right: '17vw', top: '52%', opacity: 0.8 }} />
         <Pixel sprite="steps" cell={13} color="var(--lime)" hop style={{ position: 'absolute', right: '4vw', bottom: '8%' }} />
-        <div style={{ position: 'absolute', left: 0, right: 0, bottom: '-6%', height: '42%' }}>
-          <DotField amp={0.16} band={0.36} tilt={-0.08} offset={0.55} freq={1.3} />
+        <div style={{ position: 'absolute', left: 0, right: 0, bottom: '-16%', height: '62%' }}>
+          <DotField amp={0.16} twist={0.75} tilt={-0.08} offset={0.55} freq={1.3} />
         </div>
 
         <div className="wrap" style={{ position: 'relative', maxWidth: 1000 }}>
@@ -84,6 +82,7 @@ export default function Home() {
           ]}
           to="/mahabharata"
           cta="Enter the tale"
+          cursor="Enter the tale"
           art={<ArtPanel variant="mahabharata" />}
         />
 
@@ -94,6 +93,9 @@ export default function Home() {
           category="Volume II"
           tags="Awaited · not yet begun"
           meta={[['Form', 'Ottava rima'], ['Status', 'Awaited']]}
+          cursor="Awaited"
+          ball="var(--violet)"
+          seed={2}
           art={<ArtPanel variant="ramayana" />}
         />
 
@@ -103,8 +105,19 @@ export default function Home() {
           category="Volume III"
           tags="Open · to be decided"
           meta={[['Form', 'Ottava rima'], ['Status', 'Unchosen']]}
+          cursor="Yet to choose"
+          ball="var(--orange)"
+          seed={3}
           art={<ArtPanel variant="unknown" />}
         />
+
+        <div className="wrap" style={{ paddingBottom: 'clamp(40px, 6vw, 90px)' }}>
+          <Reveal>
+            <Link to="/mahabharata/poems" className="all-card" data-cursor="All poems">
+              <span>Read all poems <span aria-hidden>↗</span></span>
+            </Link>
+          </Reveal>
+        </div>
       </section>
 
       {/* Vow */}
@@ -115,8 +128,8 @@ export default function Home() {
           <Arc size="min(40vw, 420px)" thickness={0.3} sweep={190} rotate={95} color="var(--violet)" />
         </Parallax>
         <PlusMark size={22} style={{ position: 'absolute', left: '42vw', bottom: '14%' }} />
-        <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '40%' }}>
-          <DotField amp={0.14} band={0.4} tilt={0.18} offset={0.6} freq={0.8} speed={0.18} />
+        <div style={{ position: 'absolute', left: 0, right: 0, bottom: '-12%', height: '60%' }}>
+          <DotField amp={0.14} twist={0.75} tilt={0.18} offset={0.6} freq={0.8} speed={0.18} />
         </div>
 
         <div className="wrap" style={{ position: 'relative', maxWidth: 1000 }}>

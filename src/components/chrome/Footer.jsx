@@ -23,7 +23,7 @@ export default function Footer({
       <Pixel sprite="steps" cell={11} color="var(--violet)" hop style={{ position: 'absolute', left: 'calc(var(--edge) + 10px)', top: 54 }} />
       <PlusMark size={22} style={{ position: 'absolute', right: '28%', top: 40, color: '#f2f1ed', opacity: 0.7 }} />
       <div style={{ position: 'absolute', right: 0, top: '44%', width: '46%', height: 200, opacity: 0.9 }}>
-        <DotField color="#f2f1ed" spacing={16} maxR={2.2} amp={0.18} band={0.35} tilt={0.1} />
+        <DotField color="#f2f1ed" maxR={2.2} amp={0.18} twist={0.75} tilt={0.1} />
       </div>
 
       <div className="wrap" style={{ position: 'relative', textAlign: 'center', padding: 'clamp(110px, 14vw, 180px) var(--edge) 60px' }}>
@@ -36,7 +36,7 @@ export default function Footer({
         </Reveal>
 
         <div style={{ marginTop: 'clamp(80px, 10vw, 130px)' }}>
-          <Link to="/" aria-label="The Verse Sanctum, home" style={{ display: 'inline-block' }}><Wordmark size={30} /></Link>
+          <Link to="/" aria-label="The Verse Sanctum, home" style={{ display: 'inline-block' }}><Wordmark size={30} play /></Link>
           <nav className="mono-sm" style={{ marginTop: 34, display: 'flex', gap: 26, justifyContent: 'center', flexWrap: 'wrap' }} aria-label="Footer">
             <Link className="ulink" to="/">Home</Link>
             <Link className="ulink" to="/mahabharata">Mahābhārata</Link>

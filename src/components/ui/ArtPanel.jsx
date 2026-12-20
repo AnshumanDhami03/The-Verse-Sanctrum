@@ -24,7 +24,7 @@ export default function ArtPanel({ variant = 'mahabharata', stanza, className = 
     return (
       <div className={className} style={{ ...frame, background: '#0f1126' }} aria-hidden>
         <div style={{ position: 'absolute', right: '-6%', top: '-10%', width: '46%', height: '60%' }}>
-          <DotField color="#d0ff00" spacing={11} maxR={3.4} amp={0.12} band={0.5} tilt={0.5} offset={0.35} freq={0.8} speed={0.18} />
+          <DotField color="#d0ff00" cols={60} rows={12} maxR={3.2} amp={0.12} twist={0.75} tilt={0.5} offset={0.35} freq={0.8} speed={0.18} />
         </div>
         <div style={{ position: 'absolute', left: '7%', bottom: '9%', right: '7%' }}>
           <div className="display" style={{ fontSize: 'clamp(30px, 5.2vw, 76px)', lineHeight: 0.9 }}>

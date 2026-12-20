@@ -2,22 +2,30 @@ import { useEffect, useRef } from 'react'
 import { prefersReducedMotion } from '../../lib/motion'
 
 /**
- * A halftone ribbon of dots that waves slowly and drifts with scroll.
- * Drawn on a 2D canvas; pauses when off-screen; static for reduced motion.
+ * A twisting 3D ribbon of halftone dots, drawn on a 2D canvas.
+ *
+ * The ribbon follows a wavy centre line across the canvas. Across its width
+ * it twists like a strip of paper, so the dot rows bunch up and spread out
+ * and the dots grow where the surface faces the viewer. It drifts slowly and
+ * reacts to scroll. Pauses off-screen; static for reduced motion.
  */
 export default function DotField({
   className = '',
   style,
-  spacing = 15,
-  maxR = 2.6,
-  amp = 0.22,       // wave height, as a fraction of canvas height
-  freq = 1.4,       // waves across the width
-  band = 0.2,       // ribbon thickness, as a fraction of height
-  tilt = -0.15,     // slope of the ribbon across the canvas
-  offset = 0.5,     // vertical centre of the ribbon (0..1)
-  speed = 0.25,
-  scrollFactor = 0.0012,
-  color,            // defaults to the theme ink
+  cols = 170,          // dots along the ribbon
+  rows = 22,           // dots across the ribbon
+  width = 0.42,        // ribbon half-width, as a fraction of canvas height
+  amp = 0.22,          // centre-line wave height, fraction of height
+  freq = 1.1,          // centre-line waves across the length
+  twist = 1.3,         // twists along the length
+  tilt = -0.2,         // overall slope of the ribbon
+  offset = 0.5,        // vertical centre (0..1)
+  maxR = 2.4,          // largest dot radius in px
+  speed = 0.22,
+  scrollFactor = 0.0011,
+  start = -0.05,       // where the ribbon starts and ends horizontally (0..1)
+  end = 1.05,
+  color,               // defaults to the theme ink
 }) {
   const ref = useRef(null)
 
@@ -26,7 +34,7 @@ export default function DotField({
     if (!canvas) return undefined
     const ctx = canvas.getContext('2d')
     const reduced = prefersReducedMotion()
-    let w = 0, h = 0, dpr = 1
+    let w = 0, h = 0
     let raf = 0
     let visible = true
     let fill = color || '#1b1b1b'
@@ -34,10 +42,9 @@ export default function DotField({
     const readColor = () => {
       if (!color) fill = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#1b1b1b'
     }
-
     const resize = () => {
       const rect = canvas.getBoundingClientRect()
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
       w = rect.width
       h = rect.height
       canvas.width = Math.max(1, Math.round(w * dpr))
@@ -45,26 +52,53 @@ export default function DotField({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
 
-    const isSmall = () => window.innerWidth < 700
     const draw = (t) => {
+      ctx.globalAlpha = 1
       ctx.clearRect(0, 0, w, h)
       ctx.fillStyle = fill
-      const s = isSmall() ? spacing * 1.25 : spacing
+      const small = w < 700
+      const nc = small ? Math.round(cols * 0.6) : cols
+      const nr = small ? Math.max(8, Math.round(rows * 0.75)) : rows
       const phase = t * speed + window.scrollY * scrollFactor
-      const bandPx = band * h
-      for (let x = s / 2; x < w; x += s) {
-        const nx = x / w
-        const centre = h * (offset + tilt * (nx - 0.5)) + Math.sin(nx * Math.PI * 2 * freq + phase) * amp * h
-        const thick = bandPx * (0.65 + 0.35 * Math.sin(nx * Math.PI * 2 * 0.7 - phase * 0.6))
-        const y0 = Math.max(s / 2, centre - thick)
-        const y1 = Math.min(h, centre + thick)
-        for (let y = y0 - ((y0 - s / 2) % s); y < y1; y += s) {
-          const d = Math.abs(y - centre) / thick
-          if (d >= 1) continue
-          const r = maxR * (1 - d) * (0.55 + 0.45 * Math.sin(nx * 9 + phase * 1.3) ** 2)
-          if (r < 0.35) continue
+      const halfW = width * Math.min(h, w * 0.45)
+      const tiltPx = tilt * Math.min(h, w * 0.6)
+      const ampPx = amp * Math.min(h, w * 0.6)
+      const tau = Math.PI * 2
+
+      for (let i = 0; i < nc; i++) {
+        const u = i / (nc - 1)
+        const x0 = (start + (end - start) * u) * w
+        // centre line and its slope (for the normal)
+        const yc = h * offset + tiltPx * (u - 0.5) + Math.sin(u * tau * freq + phase) * ampPx
+        const dy = tiltPx + Math.cos(u * tau * freq + phase) * ampPx * tau * freq
+        const dx = (end - start) * w
+        const len = Math.hypot(dx, dy) || 1
+        const nx = -dy / len
+        const ny = dx / len
+        // twist angle along the ribbon; cos = how wide it looks, sin = facing
+        const a = u * Math.PI * twist + phase * 0.7
+        const spread = Math.cos(a)
+        const facing = Math.abs(Math.sin(a + 0.6))
+        // taper the ends so the ribbon fades in and out
+        const taper = Math.sin(Math.PI * Math.min(1, Math.max(0, u)))
+        // When the strip turns edge-on, rows crowd together: thin them out
+        // and shrink the dots so they never smear into streaks.
+        const rowGap = (2 * halfW * Math.abs(spread) * taper) / (nr - 1)
+        const skip = rowGap < 1.6 ? Math.ceil(1.6 / Math.max(rowGap, 0.05)) : 1
+        const rCap = Math.max(0.5, rowGap * skip * 0.42)
+        ctx.globalAlpha = 0.25 + 0.75 * Math.min(1, Math.abs(spread) * 1.6) * (0.3 + 0.7 * taper)
+        for (let j = 0; j < nr; j += skip) {
+          const v = (j / (nr - 1)) * 2 - 1
+          const off = v * halfW * spread * taper
+          const x = x0 + nx * off
+          const y = yc + ny * off
+          if (x < -4 || x > w + 4 || y < -4 || y > h + 4) continue
+          const edge = 1 - Math.abs(v) * 0.35
+          const r = maxR * (0.35 + 0.65 * facing) * edge * (0.4 + 0.6 * taper)
+          const rr = Math.min(r, rCap)
+          if (rr < 0.35) continue
           ctx.beginPath()
-          ctx.arc(x, y, r, 0, Math.PI * 2)
+          ctx.arc(x, y, rr, 0, tau)
           ctx.fill()
         }
       }
@@ -82,7 +116,7 @@ export default function DotField({
 
     const ro = new ResizeObserver(() => { resize(); if (reduced) draw(0) })
     ro.observe(canvas)
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting }, { rootMargin: '100px' })
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting }, { rootMargin: '120px' })
     io.observe(canvas)
     const mo = new MutationObserver(() => { readColor(); if (reduced) draw(0) })
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
@@ -93,7 +127,7 @@ export default function DotField({
       io.disconnect()
       mo.disconnect()
     }
-  }, [spacing, maxR, amp, freq, band, tilt, offset, speed, scrollFactor, color])
+  }, [cols, rows, width, amp, freq, twist, tilt, offset, maxR, speed, scrollFactor, start, end, color])
 
   return <canvas ref={ref} className={className} style={{ width: '100%', height: '100%', ...style }} aria-hidden />
 }

@@ -54,7 +54,7 @@ export default function PoemsIndex() {
         <Crosshair size={30} style={{ position: 'absolute', right: '32vw', top: '20%' }} />
         <PlusMark size={20} style={{ position: 'absolute', left: '48vw', top: '30%' }} />
         <div style={{ position: 'absolute', left: '45vw', right: '-4vw', bottom: '-6%', height: '42%' }}>
-          <DotField amp={0.16} band={0.32} tilt={-0.18} offset={0.6} freq={1} />
+          <DotField amp={0.16} twist={0.75} tilt={-0.18} offset={0.6} freq={1} />
         </div>
 
         <div className="wrap" style={{ position: 'relative' }}>
@@ -122,6 +122,7 @@ export default function PoemsIndex() {
                       key={poem.id}
                       {...(ready ? { to: `/mahabharata/poem/${poem.id}` } : { 'aria-disabled': true })}
                       className={`poem-card ${ready ? '' : 'poem-card--soon'}`}
+                      data-cursor={ready ? 'Read' : 'Coming soon'}
                     >
                       <div className="poem-card__art" style={ready ? { background: bg, color: fg } : undefined}>
                         <span className="mono-sm" style={{ position: 'absolute', left: 14, top: 12 }}>Part {poem.part}</span>

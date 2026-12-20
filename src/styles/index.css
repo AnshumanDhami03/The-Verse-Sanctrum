@@ -94,7 +94,7 @@ img, svg, canvas { display: block; }
 .display { font-family: var(--display); font-weight: 800; letter-spacing: -0.01em; text-transform: uppercase; }
 
 .h-hero {
-  font-size: clamp(40px, 6.4vw, 104px);
+  font-size: clamp(40px, 5.4vw, 88px);
   font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 1;
@@ -139,12 +139,12 @@ img, svg, canvas { display: block; }
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--ink);
+  background: var(--violet);
   transform: translateY(101%);
   transition: transform 0.45s var(--ease);
   z-index: -1;
 }
-.btn:hover, .btn:focus-visible { color: var(--paper); }
+.btn:hover, .btn:focus-visible { color: #f2f1ed; border-color: var(--violet); }
 .btn:hover::before, .btn:focus-visible::before { transform: translateY(0); }
 
 .btn--solid { background: var(--paper); color: var(--ink); border-color: var(--paper); }
@@ -338,3 +338,50 @@ li:last-child > .part-row { border-bottom: 1px solid var(--line); }
 .np-block:hover, .np-block:focus-visible { color: #171717; border-color: var(--lime); }
 .np-block:hover .muted, .np-block:focus-visible .muted { color: inherit; }
 .np-block:hover::before, .np-block:focus-visible::before { transform: translateY(0); }
+
+/* Headline type-in */
+.type-in { animation: type-in 0.7s var(--ease) both; }
+.type-out { animation: type-out 0.42s cubic-bezier(0.55, 0, 1, 0.45) both; }
+@keyframes type-in { from { transform: translateY(105%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes type-out { from { transform: none; opacity: 1; } to { transform: translateY(-105%); opacity: 0; } }
+
+/* Sparkles and halftone balls */
+.spark { position: absolute; border-radius: 50%; opacity: 0; animation: spark linear infinite; }
+@keyframes spark {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.7; }
+  100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+}
+.dot-ball { animation: ball 5s ease-in-out infinite; }
+@keyframes ball { 50% { transform: scale(1.12) translateY(-6px); } }
+
+/* Wordmark colour play */
+.wordmark .display > span { transition: color 0.35s var(--ease); }
+a:hover .wordmark .display > span, .wordmark--play:hover .display > span { color: var(--c); }
+
+/* "All poems" card */
+.all-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(200px, 26vw, 340px);
+  border: 1px solid var(--line);
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.5s var(--ease), border-color 0.5s var(--ease);
+}
+.all-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--violet);
+  clip-path: circle(0% at 50% 100%);
+  transition: clip-path 0.8s var(--ease);
+  z-index: -1;
+}
+.all-card:hover, .all-card:focus-visible { color: #f2f1ed; border-color: var(--violet); }
+.all-card:hover::before, .all-card:focus-visible::before { clip-path: circle(150% at 50% 100%); }

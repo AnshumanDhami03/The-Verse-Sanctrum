@@ -1,10 +1,17 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
-export function Wordmark({ size = 14 }) {
+const WM_COLORS = ['var(--lime)', 'var(--violet)', 'var(--orange)', 'var(--lime)', 'var(--violet)']
+
+/** "VERSE Sanctum". With `play`, the bold letters take accent colours on hover. */
+export function Wordmark({ size = 14, play = false }) {
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: 6, lineHeight: 1 }}>
-      <span className="display" style={{ fontSize: size, letterSpacing: '0.01em' }}>Verse</span>
+    <span className={play ? 'wordmark wordmark--play' : 'wordmark'} style={{ display: 'inline-flex', alignItems: 'baseline', gap: 6, lineHeight: 1 }}>
+      <span className="display" style={{ fontSize: size, letterSpacing: '0.01em' }}>
+        {[...'Verse'].map((ch, i) => (
+          <span key={i} style={{ '--c': WM_COLORS[i], transitionDelay: `${i * 40}ms` }}>{ch}</span>
+        ))}
+      </span>
       <span style={{ fontSize: size + 1, fontWeight: 400, letterSpacing: '-0.01em' }}>Sanctum</span>
     </span>
   )
