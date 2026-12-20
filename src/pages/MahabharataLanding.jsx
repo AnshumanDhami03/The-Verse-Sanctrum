@@ -124,8 +124,6 @@ export default function MahabharataLanding() {
           to="/mahabharata/poem/1"
           cta="Read Canto I"
           cursor="Read Canto I"
-          ball="var(--violet)"
-          seed={4}
           art={<ArtPanel variant="canto" stanza={firstStanza} />}
         />
       </section>

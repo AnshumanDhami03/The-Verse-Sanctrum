@@ -89,8 +89,6 @@ export default function Home() {
           tags="Awaited · not yet begun"
           meta={[['Form', 'Ottava rima'], ['Status', 'Awaited']]}
           cursor="Awaited"
-          ball="var(--violet)"
-          seed={2}
           art={<ArtPanel variant="ramayana" />}
         />
 
@@ -101,8 +99,6 @@ export default function Home() {
           tags="Open · to be decided"
           meta={[['Form', 'Ottava rima'], ['Status', 'Unchosen']]}
           cursor="Yet to choose"
-          ball="var(--orange)"
-          seed={3}
           art={<ArtPanel variant="unknown" />}
         />
 

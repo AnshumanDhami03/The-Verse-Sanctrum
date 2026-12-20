@@ -46,7 +46,6 @@ export default function CursorLabel() {
         transition: 'opacity .25s var(--ease)',
       }}
     >
-      <span style={{ width: 10, height: 10, borderRadius: '50%', background: 'var(--violet)', transform: `scale(${label ? 1 : 0})`, transition: 'transform .35s var(--ease)' }} />
       <span style={{ background: 'var(--chip)', color: 'var(--ink)', padding: '5px 8px', backdropFilter: 'blur(8px)' }}>{label}</span>
     </div>
   )
