@@ -5,7 +5,7 @@ export const mahabharataInfo = {
   subtitle: "An Epic in Verse",
   description: "A retelling of the world's greatest epic in the grand tradition of Ottava Rima, the poetic form of Ariosto, Tasso, and Byron. Forty poems spanning the complete saga of the Bharata dynasty, from cosmic origins to divine ascension.",
   totalPoems: 40,
-  completedPoems: 11,
+  completedPoems: 12,
   parts: [
     { number: 'I', title: 'The Foundations', poems: '1-8', description: 'Origins, Ancestry, Seeds of Conflict' },
     { number: 'II', title: 'The Birth of Rivals', poems: '9-14', description: 'Births of Dhritarashtra, Pandu, Kauravas, Pandavas' },
@@ -6354,14 +6354,460 @@ Toward glory, sorrow, triumph, and despair:
 The Pandavas await us, over there."`
   },
 
+  // Poem 12 — complete
+  {
+    id: 12,
+    number: 'XII',
+    title: 'The Birth of the Hundred and the Five',
+    subtitle: 'Of Gods Who Fathered Heroes and a Jar That Held a Hundred Sons',
+    fullSubtitle: 'Kunti and Madri Call the Gods, and Gandhari Bears the Hundred',
+    part: 'II',
+    status: 'complete',
+    summary: "Kunti reveals Durvasa's mantra to Pandu, keeping silent about her first son. She calls Dharma, Vayu and Indra, and bears Yudhishthira, Bhima and Arjuna; Madri, given one use of the mantra, calls the twin Ashvins and bears Nakula and Sahadeva. In Hastinapura, a jealous Gandhari strikes her womb and brings forth a mass of flesh, which Vyasa divides into a hundred and one jars of ghee. Duryodhana is born first amid terrible omens, but Dhritarashtra will not cast him out, and the hundred Kauravas and their sister Dushala follow.",
+    stanzaCount: 29,
+    content: `Now Sauti stirred the ashes, watched them glow,
+And spoke again unto the listening sages:
+"I told you how King Pandu, laid so low
+By Kindama's curse through all the ages,
+Could never turn to love's most sacred pages
+With either queen, though both were young and fair.
+But Kunti held a secret, hidden there
+Within her heart: the mantra Durvasa gave,
+That could summon any god from anywhere
+To bless her womb and lift them from the grave
+Of childlessness. And now the time had come
+To speak of it, and make the future hum."
+
+---STANZA_BREAK---
+
+One evening, as the sun dipped red and gold,
+And shadows lengthened through the cedar grove,
+King Pandu spoke to Kunti, brave and bold:
+"My queen, I burn with sorrow, like a stove
+Whose embers know no peace. I am alcove
+Of emptiness, a vessel without seed.
+The Kuru line, will it not die indeed
+If I leave nothing but my cursèd name?
+My brother's sons will carry forth the breed,
+But what of me? Must I accept this shame,
+To die without a child to call my own,
+To leave this world like wind that's never known?"
+
+---STANZA_BREAK---
+
+And Kunti looked upon her husband's face,
+And saw the anguish written in his eyes.
+She loved him still, despite the dark embrace
+Of fate that held them under cursèd skies.
+And then she spoke, and what she told were ties
+To secrets she had kept since girlhood's days:
+"My lord, there is a gift, a hidden blaze,
+That I have carried since before we wed.
+A boon was granted me in stranger ways,
+A mantra that can summon, so 'tis said,
+Any god I choose to call by name,
+And he will come and give a child the same."
+
+---STANZA_BREAK---
+
+King Pandu's eyes grew wide with sudden hope,
+A light that pierced the darkness of his soul!
+"A mantra? Given you? Then we may cope
+With destiny and make our family whole!
+Who gave this gift? What sage of high control
+Bestowed upon you such a mighty boon?"
+And Kunti told him, underneath the moon,
+The story of Durvasa's blessed reward.
+She told him of the year she'd served, immune
+To all his moods, and how he'd struck that chord
+Of gratitude that gave her power so rare,
+To call the gods themselves into her care.
+
+---STANZA_BREAK---
+
+She did not tell him of the sun-born child,
+The secret that she'd buried long ago.
+That wound was still too fresh, too unreconciled,
+Too deep for even Pandu's love to know.
+But this, the mantra, this she could bestow
+Upon their future, bright with hope renewed.
+King Pandu clasped her hands, his gratitude
+Spilling forth in tears of joy and prayer:
+"Then call upon the gods! Let them include
+Us in their blessings! Kunti, do not spare
+A single invocation! Call them down!
+Let sons be born to wear the Kuru crown!"
+
+---STANZA_BREAK---
+
+"Call Dharma first, for righteousness should lend
+Its nature to the eldest of our heirs.
+Let him be born beneath the gods' own prayers,
+A prince of justice, truth without an end!"
+And Kunti smiled through remnants of her cares,
+For she had heard her husband's voice ascend
+From depths of sorrow into hope's high tower.
+That night, beneath the stars' eternal shower,
+Queen Kunti spoke the mantra, soft and clear.
+She called upon the god of righteous power,
+Lord Dharma, he whom all the heavens fear
+And yet adore, whose judgments never bend,
+The god of law, the cosmos' truest friend.
+
+---STANZA_BREAK---
+
+The forest shimmered, and a golden veil
+Descended through the moonlit canopy,
+And there stood Dharma, radiant, without fail,
+In form divine, magnificent and free.
+His eyes held all of cosmic history,
+His bearing spoke of balance, truth, and right.
+He gazed upon Queen Kunti in the night
+And bowed his head with reverence and grace:
+"O Kunti, daughter bathed in mantra's light,
+I come because your summons holds its place
+In cosmic law. The child I give to you
+Shall be unlike all others, through and through."
+
+---STANZA_BREAK---
+
+"He shall be dharma walking, incarnate,
+The very embodiment of righteous way.
+He shall not lie, not even when the weight
+Of truth brings bitter cost, not for a day,
+Not even when the world's powers hold sway
+To tempt him with an easy, crooked path.
+He shall be king, though dark powers' wrath
+Shall steal his throne, it never shall be lost.
+I bless this child with all my sacred math
+Of justice, truth, and honor, at all cost.
+His name shall be Yudhishthira, the Light!
+The Steady in Dharma, burning ever bright!"
+
+---STANZA_BREAK---
+
+And Dharma touched her brow with gentle hand,
+And then dissolved like morning mist at dawn.
+And Kunti felt within her, golden strand
+Of life now quickening, divinely drawn.
+In time, a son was born upon the lawn
+Of that secluded hermitage so fair,
+A boy with eyes like truth itself laid bare,
+Whose first cry rang like temple bells at prayer.
+They named him Yudhishthira, beyond compare,
+The son of Dharma, righteous past all measure,
+The firstborn of the Pandavas, a treasure
+Whose virtue would become the cosmos' crown.
+
+---STANZA_BREAK---
+
+A year passed by, and Pandu asked once more:
+"O Kunti, call another god to bless
+Our family! One son is not the store
+Of safety that a kingdom must possess.
+Call Vayu next, the wind god's mightiness
+Shall give us one of unmatched strength and might!"
+And Kunti nodded, and that very night
+She spoke the mantra to the rushing air.
+The wind grew still, then burst with sacred light,
+And Vayu stood before her, tall and fair,
+His hair like storm clouds, eyes like lightning's blaze,
+A god of power beyond all mortal praise.
+
+---STANZA_BREAK---
+
+"I answer your summoning, O queen," he said,
+"And place within your womb a son of wind.
+His strength shall be the greatest ever bred
+Among all mortals; none shall ever rescind
+His might once he has set his steadfast mind
+Upon a task. His arms shall be like trees,
+His chest like mountains rising from the seas,
+His loyalty a fortress, strong and true.
+He shall protect his brothers with great ease
+And never rest until his work is through.
+His appetite shall match his massive frame,
+And Bhima shall forever be his name!"
+
+---STANZA_BREAK---
+
+And Vayu vanished with a rushing sound,
+And Kunti felt the second seed take root.
+In time, a boy was born upon the ground,
+A babe so strong, so heavy, so astute,
+That when he tumbled from his mother's suit
+And fell upon a rock, the rock was shattered!
+The infant laughed, as if it barely mattered,
+And clutched his mother with his tiny hands.
+They named him Bhima, he whose strength was scattered
+Like thunder across all the mortal lands,
+The second Pandava, the wind god's son,
+Whose battles had not even yet begun.
+
+---STANZA_BREAK---
+
+Another year, and Pandu's hope grew high.
+"One more, dear Kunti! Call the king of gods!
+Let Indra bless us from his throne on high,
+Let him give us a son against all odds,
+A warrior supreme, whose very nods
+Command the heavens and the earth below!"
+And Kunti spoke the mantra, soft and low,
+And waited as the sky began to change.
+Dark clouds assembled, and a golden glow
+Descended from the heavens, wild and strange,
+And Indra stood before her, thunderbolt
+In hand, the lord of every divine cult.
+
+---STANZA_BREAK---
+
+"I come, O Kunti, summoned by your art,"
+The king of gods declared with regal voice.
+"The son I give shall win the warrior's heart
+Of all who see him fight; he is my choice
+To be the greatest archer who'll rejoice
+In battle's glory, never knowing fear.
+His arrows shall fly straighter than the spear,
+His bow shall sing the music of the spheres.
+He shall be beautiful beyond compare,
+And heaven's blessings shall adorn his years.
+I name him Arjuna, the pure, the bright,
+The peerless hero, master of the fight!"
+
+---STANZA_BREAK---
+
+A voice rang out from heaven at that hour,
+Disembodied, vast, and crystal clear:
+"This child shall be the equal in his power
+To Kartavirya, whom the worlds did fear,
+To Shiva's self when battle draws him near!
+His fame shall spread where'er the sun may rise,
+His glory shall illuminate the skies,
+And through him, Indra's will shall find its way!"
+And thunder rolled acknowledgment through skies,
+And Indra blessed the child and went his way.
+In time was born the third of Pandu's sons:
+Arjuna, greatest of all warrior ones.
+
+---STANZA_BREAK---
+
+Now Madri, who had watched with patient grace
+Her sister-queen bear three celestial sons,
+Approached her husband with a hopeful face:
+"My lord, am I not also one who runs
+In Pandu's heart? The mantra's blessèd puns
+Of fertility: might Kunti share with me
+The power to bear children, wild and free?
+I too would mother sons for Kuru's line,
+That all might see I am no less a queen,
+No less beloved, no less your wife divine."
+And Pandu turned to Kunti with the plea,
+And Kunti, generous, set the mantra free.
+
+---STANZA_BREAK---
+
+"I'll teach you one, just one, to use this day,"
+Said Kunti to her sister-wife and friend.
+"But use it wisely, Madri, as you pray,
+For Durvasa gave five, and three I've spend.
+One more I'll give to you; that leaves the end
+With just one mantra left for future need."
+And Madri thanked her with a grateful deed
+Of tears and clasping hands and whispered vows.
+That night, beneath the stars, she sowed her seed
+Of prayer, and called upon the Ashwin boughs,
+The twin physicians of the gods on high,
+Who ride their golden chariot through the sky.
+
+---STANZA_BREAK---
+
+And down they came, those twins of healing art,
+Nasatya and Dasra, radiant and fair,
+With faces like the dawn, each counterpart
+Of perfect beauty, golden-streaming hair.
+They blessed her womb with double blessing rare:
+Two sons at once, for they themselves were twin!
+"These boys shall be the fairest ever seen,"
+They said, "their beauty matched by none on earth.
+They shall be kind, compassionate, and keen,
+And bring to all they meet a sense of worth.
+We name them Nakula and Sahadeva,
+The youngest Pandavas, in grace forever."
+
+---STANZA_BREAK---
+
+And so five sons were born of gods divine
+To Pandu's queens in that secluded wood:
+Yudhishthira, whose righteousness would shine;
+Bhima, whose strength was greater than the flood;
+Arjuna, whose bow sang sweetly as it should;
+Nakula, beautiful as morning light;
+Sahadeva, wise beyond all earthly sight.
+The five great Pandavas, the five great flames
+That would illuminate the darkest night
+And etch forever their immortal names
+Across the sky of history and song,
+Though trials and sorrows would not tarry long.
+
+---STANZA_BREAK---
+
+But even as the forest rang with joy
+At these five births, in Hastinapura's hall,
+A different tale unfolded to deploy
+Its shadows on the future of them all.
+Queen Gandhari, behind her blindfold's wall,
+Had also yearned for children of her own.
+She'd heard that Kunti's womb had seeds been sown
+By gods themselves, and jealousy ran deep.
+"My lord," she said to Dhritarashtra's throne,
+"I cannot bear this shame, I cannot sleep!
+Your brother's wives bear sons of godly fame,
+While I remain a barren source of shame!"
+
+---STANZA_BREAK---
+
+Now Gandhari had been blessed years before
+By Vyasa himself, that sage of endless sight,
+Who'd promised her a hundred sons and more,
+A hundred warriors of tremendous might.
+But two long years had passed since that strange night,
+And still her womb remained a heavy stone,
+Swelling ever larger, yet alone
+In bringing forth no child to claim the light.
+She grew impatient, angry, prone to groan
+At fate's delay, and in her desperate plight,
+She struck her belly hard with iron will,
+And what emerged would haunt them all, would kill.
+
+---STANZA_BREAK---
+
+A mass of flesh came forth, grey and cold,
+A shapeless lump no larger than a ball.
+Queen Gandhari screamed, horrified to behold
+This monstrous birth that answered to her call.
+She meant to cast it out, to let it fall
+Into the fire and burn without a trace.
+But Vyasa appeared within that place,
+His ancient eyes ablaze with cosmic sight:
+"Stop, Gandhari! Do not in haste erase
+What I have blessed! This mass contains the might
+Of a hundred sons, as I had promised you.
+Now listen well, and I shall tell you true."
+
+---STANZA_BREAK---
+
+He took the fleshy mass and cut it clean
+Into a hundred and one separate parts.
+Each piece he placed within a jar unseen,
+Filled with clarified butter, sacred arts
+Of preservation guarding all their hearts.
+"Let these jars rest for two more years," he said,
+"And from each one a warrior shall be bred,
+A son of Dhritarashtra, strong and tall.
+The first to emerge shall be the head,
+The eldest of them, leader of them all.
+But mark my words: on that day, omens dire
+Shall speak of ruin, blood, and funeral pyre."
+
+---STANZA_BREAK---
+
+Two years passed by, and in Hastinapura's keep,
+The first jar cracked and split beneath the moon.
+A baby's cry arose from that strange sleep,
+A wail that was no ordinary tune,
+But harsh as jackals howling at the moon,
+As donkeys braying, crows in murder's flight,
+As storms that tear the sky apart at night.
+The omens raged: the earth began to shake,
+The stars fell down like rain without respite,
+And creatures of the dark began to wake.
+Thus Duryodhana entered this sad world,
+A banner of destruction, now unfurled.
+
+---STANZA_BREAK---
+
+The priests and seers rushed to tell the king:
+"O Dhritarashtra! Cast this child away!
+The omens that accompanied his coming
+Foretell disaster, ruin, and decay!
+This boy shall be the cause of Kuru's gray
+Descent to ash, the end of all your line!
+Abandon him, and all may yet be fine;
+But keep him, and you doom us all to war!"
+But Dhritarashtra, blind to every sign,
+Could not abandon what his heart beat for.
+"He is my firstborn son," the blind king said.
+"I will not cast him out. He stays instead."
+
+---STANZA_BREAK---
+
+And so the child was kept, was raised, was loved
+With all the blind devotion fathers feel.
+One by one, the other jars were shoved
+To opening, and sons emerged, surreal
+In number, ninety-nine more heels to heel:
+Dushasana, Vikarna, all the rest,
+Each one a Kaurava, each one addressed
+As prince of Hastinapura's ancient throne.
+And one jar held a daughter, also blessed,
+Dushala, the only girl among the bone
+And sinew of that hundred-headed clan,
+Who'd grow to love a very different man.
+
+---STANZA_BREAK---
+
+A hundred Kauravas and five Pandavas:
+These were the seeds from which the war would grow.
+One group was raised in palace's enclaves,
+The other in the forest's peaceful flow.
+But fate would bring them together, blow by blow,
+When Pandu's death would send his sons back home
+To Hastinapura's halls, no more to roam.
+The cousins would collide like fire and sea,
+Like darkness wrestling with the dawn's first chrome,
+Like hatred locked with love's sweet harmony.
+But that grim tale must wait for future breath;
+For now, we pause before we speak of death.
+
+---STANZA_BREAK---
+
+Thus Sauti paused and gazed into the flame,
+And let the silence settle on the night.
+"So now you know from whence the heroes came,
+The five who'd walk in dharma's sacred light,
+The hundred who would drown in adharma's blight.
+The Pandavas, born of gods in forest fair;
+The Kauravas, born of jars with omens rare.
+Two groups of cousins, bound by blood and hate,
+Whose rivalry would rip the world's fabric bare
+And drench the earth in sorrow, death, and fate.
+But first, King Pandu's end must be foretold,
+A death more tragic than the tales of old."
+
+---STANZA_BREAK---
+
+The sages leaned in close, their eyes alight
+With wonder at the tale that Sauti spun.
+"O bard," said Shaunaka, "continue right
+Into the darkness; spare us not a one
+Of sorrow's arrows, now that you've begun!
+What happened to King Pandu in that wood?
+How did he fall? And how did Madri's good
+And noble heart respond to what befell?
+We burn to know, as only sages could,
+The truth of what that forest came to tell."
+And Sauti smiled and said: "Tomorrow's dawn
+Shall bring that tale. Tonight, the story's drawn."`
+  },
+
   // Placeholder for remaining poems
-  ...Array.from({ length: 29 }, (_, i) => ({
-    id: i + 12,
-    number: toRoman(i + 12),
-    title: getPlaceholderTitle(i + 12),
+  ...Array.from({ length: 28 }, (_, i) => ({
+    id: i + 13,
+    number: toRoman(i + 13),
+    title: getPlaceholderTitle(i + 13),
     subtitle: 'Coming Soon',
     fullSubtitle: '',
-    part: getPartForPoem(i + 12),
+    part: getPartForPoem(i + 13),
     status: 'coming-soon',
     summary: '',
     stanzaCount: 0,
