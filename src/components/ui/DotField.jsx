@@ -5,6 +5,8 @@ import { prefersReducedMotion } from '../../lib/motion'
 const VERT = `
 attribute vec3 a_p; // u (0..1), v (-1..1), row index
 uniform vec2 u_res;
+uniform vec2 u_mouse;
+uniform float u_force, u_hole;
 uniform float u_phase, u_width, u_amp, u_freq, u_twist, u_tilt, u_offset, u_maxR, u_start, u_end, u_rows, u_dpr;
 varying float v_alpha;
 varying float v_size;
@@ -27,6 +29,11 @@ void main() {
   float facing = abs(sin(a + 0.6));
   float taper = sin(PI * clamp(u, 0.0, 1.0));
   vec2 pos = vec2(x0, yc) + n * (v * halfW * spread * taper);
+  // Cursor: push dots outward so a round clearing opens under the pointer.
+  vec2 dm = pos - u_mouse;
+  float dist = length(dm);
+  float fall = exp(-(dist * dist) / (3.0 * u_hole * u_hole));
+  if (u_force > 0.0 && dist > 0.001) pos += dm / dist * u_hole * u_force * fall;
   float rowGap = (2.0 * halfW * abs(spread) * taper) / (u_rows - 1.0);
   float skip = rowGap < 1.6 ? ceil(1.6 / max(rowGap, 0.05)) : 1.0;
   float rCap = max(0.5, rowGap * skip * 0.42);
@@ -83,7 +90,7 @@ function makeGL(canvas) {
   gl.enable(gl.BLEND)
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
   const loc = {}
-  ;['u_res', 'u_phase', 'u_width', 'u_amp', 'u_freq', 'u_twist', 'u_tilt', 'u_offset', 'u_maxR', 'u_start', 'u_end', 'u_rows', 'u_dpr', 'u_color']
+  ;['u_res', 'u_phase', 'u_width', 'u_amp', 'u_freq', 'u_twist', 'u_tilt', 'u_offset', 'u_maxR', 'u_start', 'u_end', 'u_rows', 'u_dpr', 'u_color', 'u_mouse', 'u_force', 'u_hole']
     .forEach((k) => { loc[k] = gl.getUniformLocation(prog, k) })
   const buf = gl.createBuffer()
   const aP = gl.getAttribLocation(prog, 'a_p')
@@ -96,7 +103,8 @@ function makeGL(canvas) {
  * The ribbon follows a wavy centre line across the canvas. Across its width
  * it twists like a strip of paper, so the dot rows bunch up and spread out
  * and the dots grow where the surface faces the viewer. It drifts slowly and
- * reacts to scroll. Pauses off-screen; static for reduced motion.
+ * reacts to scroll. Under a fine pointer the dots part around the cursor,
+ * opening a round clearing. Pauses off-screen; static for reduced motion.
  */
 export default function DotField({
   className = '',
@@ -129,6 +137,27 @@ export default function DotField({
     let raf = 0
     let visible = true
     let fill = color || '#1b1b1b'
+    // Pointer, in canvas pixels, eased toward the real position.
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    const m = { x: -9999, y: -9999, tx: -9999, ty: -9999, f: 0, tf: 0 }
+    const onPointer = (e) => {
+      const r = canvas.getBoundingClientRect()
+      const x = e.clientX - r.left
+      const y = e.clientY - r.top
+      const inside = x > -40 && y > -40 && x < r.width + 40 && y < r.height + 40
+      m.tx = x
+      m.ty = y
+      if (inside && m.tf === 0) { m.x = x; m.y = y }
+      m.tf = inside ? 1 : 0
+    }
+    const onOut = () => { m.tf = 0 }
+    const holeR = () => Math.max(34, Math.min(72, Math.min(w, h) * 0.16))
+    const easeMouse = () => {
+      m.x += (m.tx - m.x) * 0.18
+      m.y += (m.ty - m.y) * 0.18
+      m.f += (m.tf - m.f) * 0.1
+      if (m.f < 0.002 && m.tf === 0) m.f = 0
+    }
 
     const readColor = () => {
       if (!color) fill = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#1b1b1b'
@@ -188,6 +217,9 @@ export default function DotField({
       gl.uniform1f(loc.u_rows, nr)
       gl.uniform1f(loc.u_dpr, glx.dpr || 1)
       gl.uniform3f(loc.u_color, rgb[0], rgb[1], rgb[2])
+      gl.uniform2f(loc.u_mouse, m.x, m.y)
+      gl.uniform1f(loc.u_force, m.f)
+      gl.uniform1f(loc.u_hole, holeR())
       gl.drawArrays(gl.POINTS, 0, glx.count)
     }
 
@@ -204,6 +236,7 @@ export default function DotField({
       const tiltPx = tilt * Math.min(h, w * 0.6)
       const ampPx = amp * Math.min(h, w * 0.6)
       const tau = Math.PI * 2
+      const hole = holeR()
 
       for (let i = 0; i < nc; i++) {
         const u = i / (nc - 1)
@@ -231,8 +264,18 @@ export default function DotField({
         for (let j = 0; j < nr; j += skip) {
           const v = (j / (nr - 1)) * 2 - 1
           const off = v * halfW * spread * taper
-          const x = x0 + nx * off
-          const y = yc + ny * off
+          let x = x0 + nx * off
+          let y = yc + ny * off
+          if (m.f > 0) {
+            const ex = x - m.x
+            const ey = y - m.y
+            const d = Math.hypot(ex, ey)
+            if (d > 0.001) {
+              const push = hole * m.f * Math.exp(-(d * d) / (3 * hole * hole))
+              x += (ex / d) * push
+              y += (ey / d) * push
+            }
+          }
           if (x < -4 || x > w + 4 || y < -4 || y > h + 4) continue
           const edge = 1 - Math.abs(v) * 0.35
           const r = maxR * (0.35 + 0.65 * facing) * edge * (0.4 + 0.6 * taper)
@@ -246,7 +289,7 @@ export default function DotField({
     }
 
     const loop = (ms) => {
-      if (visible) draw(ms / 1000)
+      if (visible) { easeMouse(); draw(ms / 1000) }
       raf = requestAnimationFrame(loop)
     }
 
@@ -259,6 +302,10 @@ export default function DotField({
     ro.observe(canvas)
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting }, { rootMargin: '120px' })
     io.observe(canvas)
+    if (fine && !reduced) {
+      window.addEventListener('pointermove', onPointer, { passive: true })
+      document.addEventListener('pointerleave', onOut)
+    }
     const mo = new MutationObserver(() => { readColor(); if (reduced) draw(0) })
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
 
@@ -267,6 +314,8 @@ export default function DotField({
       ro.disconnect()
       io.disconnect()
       mo.disconnect()
+      window.removeEventListener('pointermove', onPointer)
+      document.removeEventListener('pointerleave', onOut)
       glx?.gl.getExtension('WEBGL_lose_context')?.loseContext()
     }
   }, [cols, rows, width, amp, freq, twist, tilt, offset, maxR, speed, scrollFactor, start, end, color])
