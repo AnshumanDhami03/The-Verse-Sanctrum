@@ -1,190 +1,129 @@
-import { useEffect, useRef, useState } from 'react'
-import { useParams, Link, useNavigate } from 'react-router-dom'
-import { motion, useScroll, useTransform, useSpring, AnimatePresence } from 'framer-motion'
+import { useEffect } from 'react'
+import { useParams, Link } from 'react-router-dom'
+import { motion, useScroll, useSpring } from 'framer-motion'
 import { poems } from '../data/poems'
+import { Reveal } from '../components/ui/Reveal'
+import { MetaTable } from '../components/ui/Bits'
+import { Ring, Arc, Pixel, Crosshair, PlusMark, DotGrid } from '../components/ui/Shapes'
+import { saveLastRead } from '../hooks/useLastRead'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import NotFound from './NotFound'
 
-function renderPoem(content) {
+function Poem({ content }) {
   const sections = content.split('---SECTION_BREAK---')
-  return sections.map((section, sIdx) => {
-    const stanzas = section.split('---STANZA_BREAK---')
-    return (
-      <div key={sIdx}>
-        {stanzas.map((stanza, stIdx) => {
-          const lines = stanza.trim().split('\n').filter(l => l.trim())
-          if (!lines.length) return null
-          return (
-            <div key={stIdx} className="stanza" style={{ marginBottom:'2rem' }}>
-              {lines.map((line, lIdx) => (
-                <span key={lIdx} className="stanza-line" style={{ display:'block', fontSize:'clamp(17px,1.6vw,21px)', lineHeight:1.8, color:'var(--vellum)', fontFamily:'"Cormorant Garamond", serif', fontWeight:400 }}>
-                  {line.trim()}
-                </span>
-              ))}
-            </div>
-          )
-        })}
-        {sIdx < sections.length - 1 && (
-          <div style={{ textAlign:'center', color:'var(--gold)', opacity:.5, margin:'3rem 0', letterSpacing:'.5em', fontSize:18 }}>* * *</div>
-        )}
-      </div>
-    )
-  })
+  return sections.map((section, sIdx) => (
+    <div key={sIdx}>
+      {section.split('---STANZA_BREAK---').map((stanza, stIdx) => {
+        const lines = stanza.trim().split('\n').filter((l) => l.trim())
+        if (!lines.length) return null
+        return (
+          <div key={stIdx} className="stanza">
+            {lines.map((line, lIdx) => <span key={lIdx} className="stanza-line">{line.trim()}</span>)}
+          </div>
+        )
+      })}
+      {sIdx < sections.length - 1 && (
+        <div aria-hidden style={{ display: 'flex', justifyContent: 'center', gap: 10, margin: '3.2em 0' }}>
+          {['var(--violet)', 'var(--lime)', 'var(--orange)'].map((c) => <span key={c} style={{ width: 9, height: 9, background: c }} />)}
+        </div>
+      )}
+    </div>
+  ))
 }
 
 export default function PoemReader() {
   const { poemId } = useParams()
-  const navigate = useNavigate()
-  const poem = poems.find(p => p.id === parseInt(poemId))
-  const [showNav, setShowNav] = useState(true)
-  const lastScroll = useRef(0)
+  const poem = poems.find((p) => p.id === parseInt(poemId, 10))
   const { scrollYProgress } = useScroll()
-  const progressWidth = useTransform(scrollYProgress, [0,1], ['0%','100%'])
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 })
+  const ready = poem?.status === 'complete'
 
-  useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY
-      setShowNav(y < 80 || y < lastScroll.current)
-      lastScroll.current = y
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  useDocumentTitle(poem ? `${poem.number}. ${poem.title} · The Verse Sanctum` : 'Poem not found · The Verse Sanctum')
+  useEffect(() => { if (ready) saveLastRead(poem.id) }, [ready, poem])
 
-  if (!poem) return (
-    <div style={{ minHeight:'100vh', display:'grid', placeItems:'center', background:'var(--ink)', color:'var(--vellum)', fontFamily:'Cinzel' }}>
-      <div style={{ textAlign:'center' }}>
-        <div style={{ fontSize:64, color:'var(--gold)', marginBottom:24 }}>ॐ</div>
-        <div>Poem not found</div>
-        <Link to="/mahabharata/poems" style={{ display:'block', marginTop:20, color:'var(--gold)' }}>← Return to Library</Link>
-      </div>
-    </div>
-  )
+  if (!poem) return <NotFound message="That poem isn’t in the sanctum." />
 
-  const prevPoem = poems.find(p => p.id === poem.id - 1 && p.status === 'complete')
-  const nextPoem = poems.find(p => p.id === poem.id + 1 && p.status === 'complete')
+  const prev = poems.find((p) => p.id === poem.id - 1 && p.status === 'complete')
+  const next = poems.find((p) => p.id === poem.id + 1 && p.status === 'complete')
 
   return (
-    <div style={{ background:'var(--ink)', minHeight:'100vh' }}>
+    <>
+      <motion.div
+        aria-hidden
+        style={{ position: 'fixed', top: 0, left: 0, right: 0, height: 3, background: 'var(--violet)', transformOrigin: '0 50%', scaleX: progress, zIndex: 85 }}
+      />
 
-      {/* Progress bar */}
-      <div style={{ position:'fixed', top:0, left:0, right:0, height:2, background:'rgba(228,176,74,.1)', zIndex:60, pointerEvents:'none' }}>
-        <motion.div style={{ height:'100%', background:'linear-gradient(to right, var(--sindoor), var(--gold), var(--gold-lit))', width:progressWidth, boxShadow:'0 0 12px var(--gold)' }}/>
-      </div>
+      {/* Header */}
+      <header style={{ position: 'relative', textAlign: 'center', padding: 'clamp(140px, 18vw, 220px) 0 clamp(60px, 8vw, 100px)' }}>
+        <Ring size="min(30vw, 320px)" thickness={0.28} color="var(--lime)" style={{ position: 'absolute', left: '-9vw', top: '-8vh' }} />
+        <Arc size="min(26vw, 280px)" thickness={0.3} sweep={180} rotate={-180} color="var(--violet)" style={{ position: 'absolute', right: '-7vw', bottom: '-4vh' }} />
+        <Pixel sprite="cross" cell={10} color="var(--orange)" style={{ position: 'absolute', right: '12vw', top: '22%' }} />
+        <Crosshair size={28} style={{ position: 'absolute', left: '20vw', bottom: '22%' }} />
+        <PlusMark size={20} style={{ position: 'absolute', right: '28vw', bottom: '16%' }} />
+        <DotGrid cols={4} rows={3} gap={13} r={1.5} style={{ position: 'absolute', left: '8vw', top: '46%', color: 'var(--ink)', opacity: 0.6 }} />
 
-      {/* Top nav */}
-      <AnimatePresence>
-        {showNav && (
-          <motion.nav initial={{y:-70,opacity:0}} animate={{y:0,opacity:1}} exit={{y:-70,opacity:0}} transition={{duration:.3}}
-            style={{
-              position:'fixed',top:0,left:0,right:0,zIndex:50,
-              display:'flex',alignItems:'center',justifyContent:'space-between',
-              padding:'0 clamp(16px,4vw,44px)',height:56,
-              background:'rgba(10,8,6,.92)',backdropFilter:'blur(6px)',
-              borderBottom:'1px solid rgba(228,176,74,.1)',
-            }}>
-            <Link to="/" style={{ display:'flex', alignItems:'center', gap:12, textDecoration:'none', color:'inherit', flexShrink:0 }}>
-              <div style={{ width:26, height:26, border:'1px solid var(--gold)', borderRadius:'50%', display:'grid', placeItems:'center', color:'var(--gold)', fontFamily:'Cinzel', fontSize:12 }}>ॐ</div>
-            </Link>
-            <div style={{ display:'flex', alignItems:'center', gap:12, minWidth:0, flex:1, justifyContent:'center' }}>
-              <span style={{ fontFamily:'Cinzel', color:'var(--gold)', fontSize:13, flexShrink:0, opacity:.7 }}>{poem.number}</span>
-              <div style={{ width:1, height:14, background:'rgba(228,176,74,.25)', flexShrink:0 }}/>
-              <span style={{ fontFamily:'"Cormorant Garamond"', color:'var(--vellum-dim)', fontSize:15, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{poem.title}</span>
-            </div>
-            <div style={{ display:'flex', gap:24, flexShrink:0 }}>
-              {[{to:'/',l:'Home'},{to:'/mahabharata',l:'Mahābhārata'},{to:'/mahabharata/poems',l:'All Poems'}].map(lk=>(
-                <Link key={lk.to} to={lk.to} style={{ fontFamily:'"JetBrains Mono",monospace', fontSize:10, letterSpacing:'.18em', textTransform:'uppercase', color:'var(--vellum-mute)', textDecoration:'none', transition:'color .3s' }}
-                  onMouseEnter={e=>e.target.style.color='var(--gold)'} onMouseLeave={e=>e.target.style.color='var(--vellum-mute)'}
-                  className="hidden md:block">{lk.l}</Link>
-              ))}
-            </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
-
-      {/* Hero */}
-      <header style={{
-        position:'relative', minHeight:'55vh', display:'grid', placeItems:'center', overflow:'hidden', paddingTop:56,
-        background:`radial-gradient(60% 50% at 50% 55%, rgba(228,176,74,.15) 0%, rgba(228,176,74,.04) 45%, transparent 75%),
-          radial-gradient(40% 50% at 80% 20%, rgba(192,53,42,.1), transparent 60%), var(--ink)`,
-      }}>
-        <div style={{ position:'absolute', inset:0, background:'radial-gradient(ellipse at center, transparent 30%, var(--ink) 90%)', pointerEvents:'none' }}/>
-        <div style={{ position:'relative', zIndex:2, textAlign:'center', padding:'0 clamp(16px,4vw,44px)', maxWidth:900 }}>
-          <div style={{ fontFamily:'"JetBrains Mono",monospace', fontSize:11, letterSpacing:'.4em', textTransform:'uppercase', color:'var(--gold)', marginBottom:16, opacity:.7 }}>
-            Poem {poem.number} · Part {poem.part}
-          </div>
-          <h1 style={{ fontFamily:'Cinzel', fontWeight:500, fontSize:'clamp(36px,6vw,80px)', lineHeight:1.05, letterSpacing:'.02em', color:'var(--vellum)', marginBottom:16 }}>
-            {poem.title}
-          </h1>
-          {poem.subtitle && (
-            <div style={{ fontFamily:'"Cormorant Garamond"', fontStyle:'italic', fontWeight:300, color:'var(--gold-lit)', fontSize:'clamp(16px,2vw,24px)' }}>
-              {poem.subtitle}
-            </div>
-          )}
-          {poem.fullSubtitle && (
-            <div style={{ marginTop:8, fontFamily:'"JetBrains Mono",monospace', fontSize:11, letterSpacing:'.2em', textTransform:'uppercase', color:'var(--vellum-mute)' }}>
-              {poem.fullSubtitle}
-            </div>
-          )}
-          <div style={{ marginTop:24, width:1, height:60, background:'linear-gradient(to bottom, transparent, var(--gold))', margin:'24px auto 0', animation:'drop 2.4s ease-in-out infinite' }}/>
+        <div className="wrap" style={{ position: 'relative', maxWidth: 900 }}>
+          <Reveal stagger={0.08}>
+            <div className="mono">Canto {poem.number} · Part {poem.part}</div>
+            <h1 className="h-hero" style={{ marginTop: 22, fontSize: 'clamp(40px, 5.6vw, 88px)' }}>{poem.title}</h1>
+            {ready && poem.subtitle && <p className="lede" style={{ marginTop: 18 }}>{poem.subtitle}</p>}
+            {ready && poem.fullSubtitle && <div className="mono-sm muted" style={{ marginTop: 16 }}>{poem.fullSubtitle}</div>}
+          </Reveal>
         </div>
       </header>
 
-      {/* Poem content */}
-      <main style={{ padding:'clamp(40px,6vw,80px) clamp(16px,4vw,44px) clamp(60px,8vw,120px)', maxWidth:860, margin:'0 auto' }}>
-        <div style={{ marginBottom:40, paddingBottom:32, borderBottom:'1px solid rgba(228,176,74,.15)', display:'flex', gap:40 }}>
-          <div>
-            <div style={{ fontFamily:'"JetBrains Mono",monospace', fontSize:10, letterSpacing:'.25em', textTransform:'uppercase', color:'var(--vellum-mute)', marginBottom:6 }}>Stanzas</div>
-            <div style={{ fontFamily:'Cinzel', fontSize:22, color:'var(--gold)' }}>{poem.stanzaCount || '—'}</div>
+      <article className="wrap" style={{ maxWidth: 760, paddingBottom: 'clamp(80px, 10vw, 140px)' }}>
+        {ready ? (
+          <>
+            <div style={{ borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)', padding: '22px 0', marginBottom: 'clamp(40px, 6vw, 70px)' }}>
+              <MetaTable rows={[['Stanzas', String(poem.stanzaCount || '—')], ['Form', 'Ottava rima'], ['Part', poem.part]]} />
+            </div>
+            {poem.summary && <p className="muted" style={{ fontSize: 17, lineHeight: 1.6, marginBottom: 'clamp(40px, 6vw, 64px)' }}>{poem.summary}</p>}
+            <div className="verse"><Poem content={poem.content} /></div>
+
+            <div style={{ textAlign: 'center', marginTop: 80, paddingTop: 50, borderTop: '1px solid var(--line)' }}>
+              <Pixel sprite="diya" cell={9} color="var(--orange)" hop style={{ margin: '0 auto' }} />
+              <div className="mono" style={{ marginTop: 18 }}>Canto complete</div>
+            </div>
+          </>
+        ) : (
+          <div style={{ textAlign: 'center', padding: '40px 0 20px' }}>
+            <p className="lede">This canto is still being written.</p>
+            <p className="muted" style={{ marginTop: 14 }}>It will appear here when it is ready.</p>
+            <Link to="/mahabharata/poems" className="btn" style={{ marginTop: 32 }}><span>Back to all poems</span><span aria-hidden>↗</span></Link>
           </div>
-          <div>
-            <div style={{ fontFamily:'"JetBrains Mono",monospace', fontSize:10, letterSpacing:'.25em', textTransform:'uppercase', color:'var(--vellum-mute)', marginBottom:6 }}>Form</div>
-            <div style={{ fontFamily:'"Cormorant Garamond"', fontStyle:'italic', color:'var(--vellum-dim)', fontSize:16 }}>Ottava Rima</div>
+        )}
+      </article>
+
+      {/* Previous / next */}
+      {ready && (
+        <nav aria-label="More cantos" style={{ borderTop: '1px solid var(--line)', padding: 'clamp(40px, 6vw, 80px) 0 clamp(90px, 10vw, 130px)' }}>
+          <div className="wrap" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 16 }}>
+            {prev ? (
+              <Link to={`/mahabharata/poem/${prev.id}`} className="np-block">
+                <div className="mono-sm muted">← Previous · {prev.number}</div>
+                <div style={{ marginTop: 18, fontSize: 'clamp(22px, 2.2vw, 32px)', fontWeight: 500, letterSpacing: '-0.025em' }}>{prev.title}</div>
+              </Link>
+            ) : (
+              <Link to="/mahabharata" className="np-block">
+                <div className="mono-sm muted">← The epic</div>
+                <div style={{ marginTop: 18, fontSize: 'clamp(22px, 2.2vw, 32px)', fontWeight: 500, letterSpacing: '-0.025em' }}>The Mahābhārata</div>
+              </Link>
+            )}
+            {next ? (
+              <Link to={`/mahabharata/poem/${next.id}`} className="np-block" style={{ textAlign: 'right' }}>
+                <div className="mono-sm muted">Next · {next.number} →</div>
+                <div style={{ marginTop: 18, fontSize: 'clamp(22px, 2.2vw, 32px)', fontWeight: 500, letterSpacing: '-0.025em' }}>{next.title}</div>
+              </Link>
+            ) : (
+              <Link to="/mahabharata/poems" className="np-block" style={{ textAlign: 'right' }}>
+                <div className="mono-sm muted">All poems →</div>
+                <div style={{ marginTop: 18, fontSize: 'clamp(22px, 2.2vw, 32px)', fontWeight: 500, letterSpacing: '-0.025em' }}>More cantos are on the way</div>
+              </Link>
+            )}
           </div>
-          <div>
-            <div style={{ fontFamily:'"JetBrains Mono",monospace', fontSize:10, letterSpacing:'.25em', textTransform:'uppercase', color:'var(--vellum-mute)', marginBottom:6 }}>Part</div>
-            <div style={{ fontFamily:'Cinzel', fontSize:22, color:'var(--gold)' }}>{poem.part}</div>
-          </div>
-        </div>
-
-        {poem.content && renderPoem(poem.content)}
-
-        {/* End ornament */}
-        <div style={{ textAlign:'center', marginTop:60, paddingTop:40, borderTop:'1px solid rgba(228,176,74,.15)' }}>
-          <div style={{ fontFamily:'"JetBrains Mono",monospace', fontSize:10, letterSpacing:'.4em', textTransform:'uppercase', color:'var(--gold)', marginBottom:12, opacity:.6 }}>Canto Complete</div>
-          <div style={{ fontFamily:'Cinzel', fontSize:32, color:'var(--gold)' }}>ॐ</div>
-          <div style={{ marginTop:12, fontFamily:'"JetBrains Mono",monospace', fontSize:10, letterSpacing:'.3em', textTransform:'uppercase', color:'var(--vellum-mute)' }}>
-            ───────────── ॐ ─────────────
-          </div>
-        </div>
-      </main>
-
-      {/* Prev / Next */}
-      <footer style={{ padding:'clamp(40px,5vw,60px) clamp(16px,4vw,44px) clamp(50px,6vw,80px)', borderTop:'1px solid rgba(228,176,74,.1)', background:'var(--ink-2)' }}>
-        <div style={{ maxWidth:860, margin:'0 auto', display:'flex', justifyContent:'space-between', gap:16, flexWrap:'wrap' }}>
-          {prevPoem ? (
-            <Link to={`/mahabharata/poem/${prevPoem.id}`} style={{ flex:1, border:'1px solid rgba(228,176,74,.2)', padding:'28px 32px', textDecoration:'none', color:'inherit', transition:'all .4s', display:'block' }}
-              onMouseEnter={e=>e.currentTarget.style.borderColor='var(--gold)'} onMouseLeave={e=>e.currentTarget.style.borderColor='rgba(228,176,74,.2)'}>
-              <div style={{ fontFamily:'"JetBrains Mono",monospace', fontSize:10, letterSpacing:'.22em', textTransform:'uppercase', color:'var(--vellum-mute)', marginBottom:12 }}>← Previous</div>
-              <div style={{ fontFamily:'Cinzel', fontSize:13, color:'var(--gold)', marginBottom:6 }}>{prevPoem.number}</div>
-              <div style={{ fontFamily:'"Cormorant Garamond"', fontWeight:500, fontSize:20, color:'var(--vellum)' }}>{prevPoem.title}</div>
-            </Link>
-          ) : <div style={{ flex:1 }}/>}
-
-          <Link to="/mahabharata/poems" style={{ display:'flex', alignItems:'center', justifyContent:'center', width:56, border:'1px solid rgba(228,176,74,.2)', color:'var(--gold)', fontFamily:'Cinzel', fontSize:20, textDecoration:'none', flexShrink:0, transition:'all .4s' }}
-            onMouseEnter={e=>{e.currentTarget.style.borderColor='var(--gold)';e.currentTarget.style.background='rgba(228,176,74,.05)'}}
-            onMouseLeave={e=>{e.currentTarget.style.borderColor='rgba(228,176,74,.2)';e.currentTarget.style.background=''}}>
-            ⊞
-          </Link>
-
-          {nextPoem ? (
-            <Link to={`/mahabharata/poem/${nextPoem.id}`} style={{ flex:1, border:'1px solid rgba(228,176,74,.2)', padding:'28px 32px', textDecoration:'none', color:'inherit', transition:'all .4s', display:'block', textAlign:'right' }}
-              onMouseEnter={e=>e.currentTarget.style.borderColor='var(--gold)'} onMouseLeave={e=>e.currentTarget.style.borderColor='rgba(228,176,74,.2)'}>
-              <div style={{ fontFamily:'"JetBrains Mono",monospace', fontSize:10, letterSpacing:'.22em', textTransform:'uppercase', color:'var(--vellum-mute)', marginBottom:12 }}>Next →</div>
-              <div style={{ fontFamily:'Cinzel', fontSize:13, color:'var(--gold)', marginBottom:6 }}>{nextPoem.number}</div>
-              <div style={{ fontFamily:'"Cormorant Garamond"', fontWeight:500, fontSize:20, color:'var(--vellum)' }}>{nextPoem.title}</div>
-            </Link>
-          ) : <div style={{ flex:1 }}/>}
-        </div>
-      </footer>
-    </div>
+        </nav>
+      )}
+    </>
   )
 }
