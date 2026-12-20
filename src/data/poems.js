@@ -5,7 +5,7 @@ export const mahabharataInfo = {
   subtitle: "An Epic in Verse",
   description: "A retelling of the world's greatest epic in the grand tradition of Ottava Rima, the poetic form of Ariosto, Tasso, and Byron. Forty poems spanning the complete saga of the Bharata dynasty, from cosmic origins to divine ascension.",
   totalPoems: 40,
-  completedPoems: 10,
+  completedPoems: 11,
   parts: [
     { number: 'I', title: 'The Foundations', poems: '1-8', description: 'Origins, Ancestry, Seeds of Conflict' },
     { number: 'II', title: 'The Birth of Rivals', poems: '9-14', description: 'Births of Dhritarashtra, Pandu, Kauravas, Pandavas' },
@@ -5804,14 +5804,564 @@ Not knowing what they drum. The innocent
 Are always innocent, before the event.'"`
   },
 
+  // Poem 11 — complete
+  {
+    id: 11,
+    number: 'XI',
+    title: 'Kunti\'s Secret and the Curse of Pandu',
+    subtitle: 'Of the Sun-Born Child and the Hunter\'s Doom',
+    fullSubtitle: 'Kunti\'s Boon, the Birth of Karna, and the Curse of Kindama',
+    part: 'II',
+    status: 'complete',
+    summary: "Sauti turns back to Kunti's girlhood: her service to the wrathful sage Durvasa, the mantra he gives her, and the morning she tests it and summons Surya. She bears Karna in secret and sets him adrift, to be raised by Adhiratha and Radha. Years later she weds Pandu, who is crowned king, conquers far and wide, and then retreats to the Himalayan forests, where he shoots the sage Kindama in the form of a mating deer and is cursed to die if he ever touches his wife in passion. Pandu renounces the throne to the blind Dhritarashtra, and Kunti is left holding two secrets: the son she gave to the river, and the mantra that could give Pandu heirs.",
+    stanzaCount: 36,
+    content: `Now Sauti paused and gazed into the flame,
+As if he saw there secrets long concealed.
+"Before I speak of Pandu's fateful shame,
+Before the Pandavas are yet revealed,
+I must go back to what has long been sealed
+In silence by a queen who bore the weight
+Of sorrow none could know, of hidden fate
+That shadowed every triumph, every joy.
+I speak of Kunti, ere she reached the gate
+Of marriage—when she was a simple girl,
+Whose innocent mistake would yet unfurl
+Across the ages, shaping war and boy."
+
+---STANZA_BREAK---
+
+In Mathura's realm, where Yadavas held sway,
+There lived a king named Shurasena, proud,
+Whose daughter Pritha brightened every day
+With beauty that could part the darkest cloud.
+Her laughter rang like bells, clear and loud,
+Her eyes were deep as lotus pools at dawn.
+But Shurasena gave this precious fawn
+Away to kinsman Kuntibhoja's prayers—
+Childless was he, and longing for a son,
+So Pritha went to him, through joy and tears.
+In Kuntibhoja's house she was renamed:
+No longer Pritha—now as "Kunti" claimed.
+
+---STANZA_BREAK---
+
+One day there came a guest of fearsome fame—
+The sage Durvasa, he of wrathful tongue,
+Whose curses fell like an unquenchable flame
+On any who displeased him, old or young.
+But Kuntibhoja, wise beyond his age,
+Assigned young Kunti as the honored sage's
+Attendant—for her patience knew no bound,
+And sweeter service nowhere could be found.
+For one full year, the sage remained in stay,
+And Kunti served him with unwavering grace.
+She woke before the dawning of the day
+To draw his bath and clean his resting place.
+
+---STANZA_BREAK---
+
+Through all his moods, his tantrums, his disdain,
+Young Kunti served him, never to complain.
+Durvasa watched her with his piercing eyes,
+And in his heart, a wonder slowly grew.
+This girl possessed a patience rare and wise,
+A spirit gentle, constant, pure, and true.
+And when the year had reached its end, he blessed:
+"O Kunti, child of virtue past the rest,
+I have a gift for you beyond all rare:
+A mantra, sacred, powerful, and old,
+That none but you shall ever know or share.
+With this, whatever god your lips have told
+To come shall come—he cannot dare refuse!
+He'll bless you with a child you cannot lose."
+
+---STANZA_BREAK---
+
+He whispered then the mantra in her ear,
+Five syllables of power, soft and strange,
+That seemed to ring with music crystal clear,
+That seemed to hold within them cosmic range.
+Young Kunti felt a tingling, sweet and strange,
+As if the words had lodged within her soul.
+She bowed to him, and thanked him for this whole
+Miraculous, unlooked-for, wondrous boon.
+Durvasa smiled: "Now you may control
+A power that can summon sun or moon.
+But use it wisely, child—for what is given
+Can be a curse as much as gift from heaven."
+
+---STANZA_BREAK---
+
+The sage departed, and young Kunti kept
+His secret locked within her beating heart.
+She told no one, not even as she slept
+Did she let slip this strange and sacred art.
+But curiosity began to start
+Its whisper in her mind, day after day:
+"What if the mantra works the way they say?
+What if a god would truly come to me?"
+And so the seed of folly found its way,
+And soon would spring to devastating tree.
+One morning, in the solitude of dawn,
+Young Kunti wandered to a garden lawn.
+
+---STANZA_BREAK---
+
+She gazed upon the sun, so newly crowned
+Upon the eastern hills with golden fire,
+And felt within her heart a strange desire
+To test Durvasa's gift upon that ground.
+"If nothing happens, I shall not aspire
+To use it ever more—no harm around.
+But if a god appears..." She shook her head.
+"It cannot work." And then the words she said.
+She spoke the mantra softly, half in jest,
+Invoking Surya, lord of blazing light.
+She did not truly think she'd see the crest
+Of deity descend from heaven's height.
+
+---STANZA_BREAK---
+
+But even as she finished, burning bright,
+The sky itself seemed to tear apart!
+A golden radiance pierced her very heart,
+A warmth enveloped her like summer's night,
+And there before her—O, what divine art!—
+Stood Surya himself, in robes of light,
+His crown the sun, his eyes like molten gold,
+The most magnificent she'd yet behold!
+"O Kunti!" spoke the Sun in tones of fire,
+"You summoned me, and so I must attend.
+The mantra that you spoke does not expire
+Until I grant you what the words intend."
+
+---STANZA_BREAK---
+
+"My lord!" she cried, "I spoke but out of jest!
+I did not think the mantra truly worked!
+I am a maiden, pure and uncaressed—
+No man has ever near my chamber lurked!
+If I bear child, my honor shall be irked,
+My reputation ruined, my name disgraced!"
+But Surya shook his head, his voice embraced
+With kindness: "Child, the mantra's law is clear.
+But hear me well: the son that shall be placed
+Within your womb shall be without a peer.
+He shall be born with armor, bright as glass,
+And earrings golden—none his might surpass."
+
+---STANZA_BREAK---
+
+"This son of ours shall be a warrior great,
+The equal of the gods in strength and might.
+His generosity shall know no sate—
+He'll give to all who ask, by day or night.
+Though you must hide him now, the day draws near
+When all the world shall know him, praise his name."
+And Surya touched her brow with golden flame,
+And blessed her womb with life divinely dear.
+Then he was gone, dissolved in morning light,
+And Kunti stood alone, forever changed.
+Within her womb, a spark burned soft and bright—
+A child conceived, though nothing was arranged.
+
+---STANZA_BREAK---
+
+The months went by, and Kunti hid her state
+Beneath the flowing garments that she wore.
+She feigned a sickness, isolate and great,
+That kept her in her chambers evermore.
+One night, when all the palace lay asleep,
+Young Kunti felt the pangs of labor start.
+She bit her lip to keep from crying deep,
+She clutched her belly, breaking was her heart.
+Alone she bore the pain, with desperate art,
+Until at last—a cry, a golden light!
+A boy emerged, impossibly bright,
+With skin that shone like armor from the start!
+
+---STANZA_BREAK---
+
+Upon his chest, the kavacha divine,
+And in his ears, the kundala did shine!
+She held him to her breast, this sun-born child,
+And wept with love and sorrow intertwined.
+His face was beautiful, his eyes were mild,
+His tiny hands around her finger twined.
+"My son," she whispered, "O my son so kind,
+I cannot keep you—you must understand!
+I am unwed, a maiden of this land,
+And if they find you here, we both are lost.
+I love you—O, I love you, little sun!
+But I must let you go, my precious one."
+
+---STANZA_BREAK---
+
+She wove a basket, waterproof and tight,
+And lined it with the softest silk she owned.
+She placed her baby in it, burning bright,
+And kissed his brow, and heard him softly moan.
+"The river shall be kind," she said alone,
+"And carry you to those who'll raise you well.
+Your father is the Sun—and time shall tell
+The glory that awaits you, son of fire."
+She crept out in the darkness, to the shore
+Of Ashva, river swift and running deep.
+She set the basket down, began to weep,
+And pushed it out—her heart forevermore.
+
+---STANZA_BREAK---
+
+The basket drifted down the river's course,
+Through rapids, past the sleeping village huts,
+Propelled by some invisible, gentle force
+That kept it safe from rocks and tangled ruts.
+The dawn arose, and in that amber glow,
+A charioteer named Radha, moving slow
+Along the riverbank to fetch some water,
+Beheld a basket floating soft and low,
+And heard within it—was it not?—a daughter?
+No—a son! She pulled it to the land
+And lifted out the babe with trembling hand,
+And called her husband to the river's shore.
+
+---STANZA_BREAK---
+
+"Adhiratha!" Radha called unto her spouse,
+Who came at once to see what she had found.
+They gazed upon the child, and in their house
+No children yet had graced them all around.
+"The gods have heard our prayers!" was their sound.
+"This child is heaven-sent, a gift divine!
+Look at his armor—see how bright the shine!
+Look at his earrings, golden as the sun!"
+They named him Vasusena, then and there,
+And raised him as their own with loving care.
+But Karna was the name that he would earn—
+A truth his mother never would unlearn.
+
+---STANZA_BREAK---
+
+She never spoke of what she'd done that night.
+She buried deep the memory of her son,
+And carried on her life as if the light
+Had never touched her, as if none
+Had ever been conceived, or lived, or spun
+Upon the river's current, far away.
+The years went by, and Kunti learned to pray
+That somewhere, somehow, her son found relief.
+In time, her beauty drew the eyes of kings,
+And Kuntibhoja held a swayamvara grand.
+Among them came King Pandu, strong and tanned—
+He was her choice, and she his wedding ring.
+
+---STANZA_BREAK---
+
+She never told King Pandu of her past,
+Never revealed the mantra or the child.
+She feared his love would shatter, would not last,
+If he should learn that she had been beguiled.
+But secrets once kept close are hard to file
+With truth, and so she held her silence tight.
+She was a perfect wife, a guiding light,
+And Pandu loved her without knowing why
+Sometimes he saw such sorrow in her eye.
+Now Pandu also wed fair Madri bright,
+A princess from the Madra kingdom's hall,
+And both his queens adored him, one and all.
+
+---STANZA_BREAK---
+
+King Pandu ruled in Hastinapura's hall,
+For Dhritarashtra, sightless from his birth,
+Could never mount the throne or heed the call
+Of kingship—so decreed the laws of earth.
+Though elder born, his blindness proved his dearth
+Of qualification for the royal seat,
+And so young Pandu, radiant and fleet,
+Was crowned the king of all the Kuru race.
+He conquered lands from east to western shore,
+And Hastinapura's coffers filled with store
+Of tribute, gold, and gems beyond all count—
+The Kuru name had never soared before.
+
+---STANZA_BREAK---
+
+But Pandu's heart was restless as the wind,
+And even glory could not still his soul.
+The palace walls that kept his world confined
+Seemed chains that robbed his spirit of its whole.
+He yearned for forests where the wild deer stroll,
+For mountain passes wrapped in morning mist.
+And so one day, he clenched his royal fist
+And told his ministers: "I mean to go
+Into the wilderness, to hunt and roam—
+The forest shall become my second home."
+His queens, devoted, would not stay behind:
+"Where you go, lord, we follow," Kunti opined.
+
+---STANZA_BREAK---
+
+They journeyed to the foothills of the north,
+Where Himalaya's peaks touched heaven's blue,
+Where sacred rivers came meandering forth
+From glaciers pure with morning's silver dew.
+The air was thin and clean and ever new,
+The forests thick with cedar, pine, and oak,
+Where hermits dwelt and ancient sages spoke
+Of mysteries that only silence knows.
+Here Pandu pitched his camp beside the brook,
+And here he hunted as the season goes
+From spring to summer, summer into fall—
+The greatest hunter of them all.
+
+---STANZA_BREAK---
+
+His arrows never missed their destined mark,
+His bow was strung with sinews strong as fate.
+He hunted in the daylight and the dark,
+From dawn's first blush to evening's amber gate.
+The deer, the boar, the tiger fierce and great—
+All fell before his never-failing aim.
+The forest echoed with his hunter's fame,
+And sages in their hermitages near
+Grew troubled, for they whispered of his game:
+"This king kills more than any man should here.
+The forest's balance trembles at his hand—
+How long before the gods make their demand?"
+
+---STANZA_BREAK---
+
+One evening, as the twilight shadows fell
+And stars began to jewel the darkening sky,
+King Pandu wandered through a wooded dell
+Where lotus pools reflected heaven's eye.
+The air was sweet with jasmine floating by,
+The moonlight filtered through the canopy,
+And somewhere in the depths, wild and free,
+He heard a sound that made his senses keen:
+Two deer entwined beneath the silver moon,
+Lost in a lovers' tender, sacred swoon.
+The hunter's instinct blazed within his blood—
+Two deer at once! He drew before he could...
+
+---STANZA_BREAK---
+
+He loosed his shaft with deadly, practiced grace—
+And sealed forever his accursèd fate!
+The arrow flew like lightning through the space
+And struck the larger deer—but O, too late!
+A scream rang out—not animal, but great
+With human anguish, human torment wrung
+From lips that only moments past had sung
+Of love's sweet bliss in passion's warm embrace!
+The deer collapsed, but lo! In its place
+There lay a man, a sage of ancient fame,
+With matted locks and ash upon his face,
+And eyes that burned with sorrow, grief, and blame!
+
+---STANZA_BREAK---
+
+"What have you done?" the wounded rishi cried,
+Blood pooling dark beneath the silver moon.
+"What have you done, O king of foolish pride?
+You've slain me in my moment of sweet boon!
+I am Kindama, and my wife, my moon,
+Is she who lies beside me, struck with grief!
+We took the forms of deer beyond belief
+To love in freedom, as the wild things do!
+And you—you gave us neither space nor brief,
+But shot us down like beasts without a clue
+That even in the forest's wild domain,
+Not everything that moves is yours to slain!"
+
+---STANZA_BREAK---
+
+King Pandu dropped his bow and staggered back,
+His face gone white as ash, his limbs like lead.
+"Forgive me, sage! I did not mean attack
+On holy ones—I thought you were instead
+But common deer! I never would have sped
+My arrow toward you had I truly known!"
+But Kindama's eyes were hard as stone,
+And from his lips there came a curse so rare,
+So terrible, that even night stood still
+To hear the words that bent the world to will:
+
+---STANZA_BREAK---
+
+"You struck me in the moment of my bliss,
+When I was joined in love with she who weeps!
+You robbed me of my life, my final kiss,
+The sacred union that the spirit keeps
+As treasure when the mortal body sleeps!
+And so I curse you, Pandu, by this pain:
+You too shall never taste that joy again!
+The moment that you touch your wife with passion,
+The moment that you seek that sweet refrain
+Of love's embrace, in any form or fashion—
+That very instant, death shall claim your breath,
+And you shall fall into the arms of death!"
+
+---STANZA_BREAK---
+
+The words hung heavy in the moonlit air,
+Like thunder that refuses to roll on.
+King Pandu stood transfixed, caught in the snare
+Of fate he'd woven, all his glory gone.
+He watched the sage's life-light flicker wan,
+He watched Kindama's wife crawl to his side
+And cradle him, her tears a bitter tide,
+Until the rishi's breath grew still and ceased.
+And when his soul had from his body died,
+His widow rose—a fury now released—
+And followed him into the funeral flame,
+Becoming sati, burning with her shame.
+
+---STANZA_BREAK---
+
+The fire consumed them both, as fire must,
+And Pandu stood alone beneath the stars.
+His hands were stained with more than ash and dust—
+They bore the weight of these eternal scars.
+He'd conquered kingdoms, won a hundred wars,
+But now he stood defeated by a deer,
+A sage disguised, whose dying words rang clear:
+"The moment that you touch your wife, you hear?
+That moment ends your life, destroys your peace!"
+How could he live with such a curse upon him?
+How could he face the queens who loved and won him?
+
+---STANZA_BREAK---
+
+He stumbled back through forest dark as death,
+His mind a chaos of despair and dread.
+When Kunti saw him, pale and short of breath,
+She rushed to him with worry in her eyes:
+"My lord! What happened? Why these dreadful cries
+That echo in your face, your trembling hand?"
+And Pandu told her, sparing nothing, lies
+Would not suffice to make her understand.
+He told her everything—the deer, the sage,
+The curse that bound him like an iron cage.
+The queens fell silent, stunned beyond all speech.
+What could they say to such a dreadful fate?
+
+---STANZA_BREAK---
+
+Their husband, whom they loved beyond all reach,
+Could never touch them now—too dire, too late!
+The curse had built an insurmountable gate
+Between their bodies, though their hearts stayed true.
+And Kunti wept, and Madri wept it too,
+For they were young and beautiful and warm.
+Yet through her tears, brave Kunti found her voice:
+"My lord, we still have one remaining choice.
+Let us remain here, where the river calls,
+Where mountains rise in silent, solemn peace.
+Let us become like hermits, find release
+From royal duties, courtly pomp and show."
+
+---STANZA_BREAK---
+
+King Pandu listened, and his heart grew still.
+His Kunti, wise beyond her tender years,
+Had shown a path that did not break his will
+But channeled it beyond his darkest fears.
+He wiped away the remnants of his tears
+And said: "So be it, queen. We shall remain
+Here in the forest, far from palace pain.
+I shall renounce the throne I cannot hold
+With honor—let my brother Dhritarashtra reign,
+For I am cursed, and curses make men old."
+And so King Pandu sent word to the court
+That he would not return to take his throne.
+
+---STANZA_BREAK---
+
+His brother Dhritarashtra, in his sort
+Of patient sorrow, took the seat alone.
+The blind king ruled—but not without a groan,
+For Gandhari whispered poison in his ear:
+"The throne is yours by right, my lord, don't fear!
+Your brother fled to live with beasts and trees,
+While you must bear the kingdom's weight severe.
+Our sons shall rule after—mark my pleas!"
+And Dhritarashtra, blind in more than sight,
+Began to dream of sons who'd claim the right.
+Meanwhile, in the forest's green embrace,
+King Pandu lived an ascetic's austere life.
+
+---STANZA_BREAK---
+
+He never touched with passion or with grace
+The body of his Kunti, his dear wife,
+Nor Madri's form—for death was sharper than knife
+And waited at the threshold of desire.
+They lived as siblings, never crossing higher
+Than conversation, service, prayer, and thought.
+Yet Pandu's heart was not devoid of fire—
+It burned with grief for children never brought
+Into the world to carry on his name.
+Without an heir, his life seemed but a flame
+That flickered in the wind without a spark—
+A king brought low, now wandering in the dark.
+
+---STANZA_BREAK---
+
+Thus Sauti paused, and stirred the embers low,
+And sighed as if he carried Pandu's weight.
+"The curse was set, the seeds were left to grow,
+And Pandu lived suspended in his fate.
+But Kunti held a secret that could sate
+His longing—for she still possessed the art
+Of summoning the gods unto her heart.
+What came of it, I'll tell you—do not wait
+Impatiently, for wonder follows soon.
+Two secrets now were locked beneath the moon:
+The son she'd cast upon the river's flow,
+The mantra that could make new children grow."
+
+---STANZA_BREAK---
+
+The sages sat in silence, deeply stirred,
+For they had felt the weight of double doom.
+A maiden's foolish curiosity had spurred
+A chain of sorrow none could ever know
+Would twist and turn and finally overflow
+Into a war that shook the very sky.
+"O Sauti," Shaunaka said with heavy sigh,
+"Two secrets held by one tormented soul!
+What cruelty resides in fate's design,
+That punishes the heart that crossed no line
+Intentionally, but stumbled in the dark!
+Continue, bard—where next does Kunti's ark
+Of sorrow sail? What children yet shall shine?"
+
+---STANZA_BREAK---
+
+And Sauti smiled and gazed upon the stars.
+"The tale continues with the morning's light.
+I'll tell you how, despite his prison bars,
+King Pandu found a way to set things right—
+How Kunti's mantra, hidden out of sight,
+Would summon gods to bless her womb with flame,
+How five great sons would rise to claim their fame.
+But that is for tomorrow's telling, friends.
+Tonight, we rest beneath the stars so bright,
+Where one tale pauses and another bends
+Toward glory, sorrow, triumph, and despair—
+The Pandavas await us, over there."`
+  },
+
   // Placeholder for remaining poems
-  ...Array.from({ length: 30 }, (_, i) => ({
-    id: i + 11,
-    number: toRoman(i + 11),
-    title: getPlaceholderTitle(i + 11),
+  ...Array.from({ length: 29 }, (_, i) => ({
+    id: i + 12,
+    number: toRoman(i + 12),
+    title: getPlaceholderTitle(i + 12),
     subtitle: 'Coming Soon',
     fullSubtitle: '',
-    part: getPartForPoem(i + 11),
+    part: getPartForPoem(i + 12),
     status: 'coming-soon',
     summary: '',
     stanzaCount: 0,
